@@ -61,6 +61,8 @@ struct xInferenceJob : public InferenceJob {
                   const vector<DataPtr> &output,
                   const vector<DataPtr> &expectedOutput,
                   size_t numBytesToPrint,
+                  const vector<uint8_t> &pmuEventConfig,
+                  const uint32_t pmuCycleCounterEnable,
                   QueueHandle_t queue);
 };
 
@@ -72,8 +74,17 @@ xInferenceJob::xInferenceJob(const std::string &_name,
                              const std::vector<DataPtr> &_output,
                              const std::vector<DataPtr> &_expectedOutput,
                              size_t _numBytesToPrint,
+                             const vector<uint8_t> &_pmuEventConfig,
+                             const uint32_t _pmuCycleCounterEnable,
                              QueueHandle_t _queue) :
-    InferenceJob(_name, _networkModel, _input, _output, _expectedOutput, _numBytesToPrint),
+    InferenceJob(_name,
+                 _networkModel,
+                 _input,
+                 _output,
+                 _expectedOutput,
+                 _numBytesToPrint,
+                 _pmuEventConfig,
+                 _pmuCycleCounterEnable),
     queue(_queue), status(false) {}
 
 } // namespace
