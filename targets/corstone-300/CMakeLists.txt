@@ -50,6 +50,9 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/helpers.cmake)
 # Corstone-300
 #############################################################################
 
+get_filename_component(ETHOSU_TARGET ${CMAKE_CURRENT_SOURCE_DIR} NAME)
+message("Configuring target ${ETHOSU_TARGET}")
+
 # Enable trustzone support in core_software
 set(TRUSTZONE_BUILD ON)
 
