@@ -52,9 +52,7 @@ target_link_libraries(ethosu_target_link INTERFACE ethosu_target_common)
 # Startup
 add_library(ethosu_target_startup INTERFACE)
 target_link_libraries(ethosu_target_startup INTERFACE ethosu_target_link)
-
-target_link_libraries(ethosu_target_startup INTERFACE $<TARGET_OBJECTS:cmsis_startup>)
-add_dependencies(ethosu_target_startup $<TARGET_OBJECTS:cmsis_startup>)
+target_link_libraries(ethosu_target_startup INTERFACE cmsis_system)
 
 # Init
 add_library(ethosu_target_init INTERFACE)

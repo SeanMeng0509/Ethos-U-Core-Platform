@@ -50,6 +50,9 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/helpers.cmake)
 # Corstone-300
 #############################################################################
 
+# Enable trustzone support in core_software
+set(TRUSTZONE_BUILD ON)
+
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../common target)
 
 # Linker script
