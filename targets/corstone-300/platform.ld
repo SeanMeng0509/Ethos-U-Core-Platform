@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2009-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2009-2021 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -260,7 +260,7 @@ SECTIONS
   .sram :
   {
     . = ALIGN(16);
-    *(.bss.ethosu_fast_memory);
+    *(.bss.ethosu_scratch);
     . = ALIGN(16);
   } > SRAM AT > SRAM
 
