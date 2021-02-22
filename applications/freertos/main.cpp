@@ -252,9 +252,12 @@ void inferenceJobTask(void *pvParameters) {
 
 } // namespace
 
+/* Keep the queue ouf of the stack sinde freertos resets it when the scheduler starts.*/
+QueueHandle_t inferenceProcessQueue;
+
 int main() {
     // Inference process
-    QueueHandle_t inferenceProcessQueue = xQueueCreate(10, sizeof(xInferenceJob *));
+    inferenceProcessQueue = xQueueCreate(10, sizeof(xInferenceJob *));
     xTaskCreate(inferenceProcessTask, "inferenceProcess", 2 * 1024, inferenceProcessQueue, 1, nullptr);
 
     // Inference job task
