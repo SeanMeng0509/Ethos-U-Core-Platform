@@ -22,6 +22,6 @@ if (NOT TARGET freertos_kernel)
     return()
 endif()
 
-ethosu_add_executable(freertos PRIVATE
+ethosu_add_executable_test(freertos PRIVATE
     SOURCES main.cpp
     LIBRARIES freertos_kernel)
