@@ -143,7 +143,7 @@ void inferenceJobTask(void *pvParameters) {
     xQueueReceive(senderQueue, &j, portMAX_DELAY);
     printf("Received inference job response. status=%u\n", j->status);
 
-    exit(0);
+    exit(j->status);
 }
 
 } // namespace

@@ -36,4 +36,4 @@ add_dependencies(trustzone trustzone_secure nonsecure_binary)
 
 ethosu_add_test(trustzone_secure
     NAME trustzone
-    COMMAND ${ETHOSU_COMMAND_DEFAULT} --data ${CMAKE_CURRENT_BINARY_DIR}/nonsecure/ns_bin@0x7c000)
+    COMMAND ${ETHOSU_COMMAND_DEFAULT} -- --data ${CMAKE_CURRENT_BINARY_DIR}/nonsecure/ns_bin@0x7c000)
