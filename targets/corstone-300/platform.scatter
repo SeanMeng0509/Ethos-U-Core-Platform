@@ -1,7 +1,7 @@
 #! cpp
 
 /*
- * Copyright (c) 2019-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -113,7 +113,7 @@ APP_IMAGE LR_START LR_SIZE
     {
 #ifndef ETHOSU_FAST_MEMORY_SIZE
         ; Place tensor arena in SRAM if we do not have a fast memory area
-        * (.bss.NoInit) ; Tensor Arena
+        * (.bss.tensor_arena)
 #else
         * (.bss.ethosu_scratch)
 #endif
@@ -148,7 +148,7 @@ LOAD_REGION_1 DDR_START DDR_SIZE
     ; Place tensor arena in DRAM if we have a fast memory area
     ARENA +0 UNINIT ALIGN 16
     {
-        * (.bss.NoInit) ; Tensor Arena
+        * (.bss.tensor_arena)
     }
 #endif
 #endif

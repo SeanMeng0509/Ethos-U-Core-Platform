@@ -253,7 +253,7 @@ SECTIONS
   .sram :
   {
     . = ALIGN(16);
-    *(.bss.NoInit)
+    *(.bss.tensor_arena)
     . = ALIGN(16);
   } > SRAM AT > SRAM
 #else
@@ -264,10 +264,10 @@ SECTIONS
     . = ALIGN(16);
   } > SRAM AT > SRAM
 
-  .bss.NoInit :
+  .bss.tensor_arena :
   {
     . = ALIGN(16);
-    *(.bss.NoInit)
+    *(.bss.tensor_arena)
     . = ALIGN(16);
   } > DDR AT > DDR
 #endif
