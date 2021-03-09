@@ -18,6 +18,8 @@
 
 add_subdirectory(freertos)
 
+add_subdirectory(hello_world)
+
 if (CMAKE_CXX_COMPILER_ID STREQUAL "ARMClang")
     # Only armclang supported for now
     add_subdirectory(trustzone_inference)
