@@ -16,11 +16,13 @@
 # limitations under the License.
 #
 
+add_subdirectory(baremetal)
+
+add_subdirectory(driver_unit_tests)
+
 add_subdirectory(freertos)
 
 add_subdirectory(hello_world)
-
-add_subdirectory(baremetal)
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL "ARMClang")
     # Only armclang supported for now
