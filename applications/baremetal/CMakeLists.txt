@@ -23,3 +23,7 @@ target_include_directories(baremetal_keyword_cnn PRIVATE models/keyword_spotting
 ethosu_add_executable_test(baremetal_keyword_dnn PRIVATE
     SOURCES main.cpp)
 target_include_directories(baremetal_keyword_dnn PRIVATE models/keyword_spotting_dnn_medium_int8)
+
+ethosu_add_executable_test(baremetal_keyword_ds_dnn PRIVATE
+    SOURCES main.cpp)
+target_include_directories(baremetal_keyword_ds_dnn PRIVATE models/keyword_spotting_ds_dnn_large_clustered_int8)
