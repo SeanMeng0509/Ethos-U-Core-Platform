@@ -26,11 +26,13 @@
 #include <ethosu_driver.h>
 #endif
 
+#include <timing_adapter.h>
+
 #include "uart.h"
 
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <inttypes.h>
 
 using namespace EthosU;
 
@@ -39,8 +41,10 @@ using namespace EthosU;
  ****************************************************************************/
 
 #define ETHOSU_BASE_ADDRESS 0x48102000
+#define ETHOSU_IRQ          56
 
-#define ETHOSU_IRQ 56
+#define ETHOSU0_TA0_BASE_ADDRESS 0x48103000
+#define ETHOSU0_TA1_BASE_ADDRESS 0x48103200
 
 /****************************************************************************
  * Variables
@@ -52,6 +56,10 @@ __attribute__((aligned(16), section(".bss.ethosu_scratch"))) uint8_t ethosu_scra
 #define ethosu_scratch          0
 #define ETHOSU_FAST_MEMORY_SIZE 0
 #endif
+
+static uintptr_t ethosu_ta_base_addrs[ETHOSU_NPU_COUNT][ETHOSU_NPU_TA_COUNT] = {
+    {ETHOSU0_TA0_BASE_ADDRESS, ETHOSU0_TA1_BASE_ADDRESS}};
+struct timing_adapter ethosu_ta[ETHOSU_NPU_COUNT][ETHOSU_NPU_TA_COUNT];
 
 /****************************************************************************
  * Cache maintenance
@@ -132,6 +140,15 @@ namespace EthosU {
 void targetSetup() {
     // Initialize UART driver
     uart_init();
+
+    // Initialize timing adapter(s)
+    for (int i = 0; i < ETHOSU_NPU_COUNT; i++) {
+        for (int j = 0; j < ETHOSU_NPU_TA_COUNT; j++) {
+            if (ta_init(&ethosu_ta[i][j], ethosu_ta_base_addrs[i][j])) {
+                printf("Failed to initialize timing-adapter %d for NPU %d\n", j, i);
+            }
+        }
+    }
 
 #ifdef ETHOSU
     // Initialize Ethos-U NPU driver
