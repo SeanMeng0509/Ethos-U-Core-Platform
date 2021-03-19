@@ -16,6 +16,14 @@
 # limitations under the License.
 #
 
+set(BAREMETAL_PATH "" CACHE PATH "Path to input, output and network for baremetal")
+
+if (IS_DIRECTORY ${BAREMETAL_PATH})
+  ethosu_add_executable_test(baremetal_custom PRIVATE
+    SOURCES main.cpp)
+  target_include_directories(baremetal_custom PRIVATE ${BAREMETAL_PATH})
+endif()
+
 ethosu_add_executable_test(baremetal_keyword_cnn PRIVATE
     SOURCES main.cpp)
 target_include_directories(baremetal_keyword_cnn PRIVATE models/keyword_spotting_cnn_small_int8)
