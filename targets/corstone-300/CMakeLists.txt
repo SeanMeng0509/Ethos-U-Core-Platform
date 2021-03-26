@@ -42,6 +42,8 @@ include(CTest)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/helpers.cmake)
 
+set(SCRIPTS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts)
+
 #############################################################################
 # Corstone-300
 #############################################################################
