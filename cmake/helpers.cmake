@@ -90,6 +90,12 @@ function(ethosu_add_executable target)
 
     ethosu_eval_link_options(${target})
 
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "ARMClang")
+        target_link_options(${target} PRIVATE --map --list=${target}.map)
+    elseif (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        target_link_options(${target} PRIVATE -Xlinker -Map=${target}.map)
+    endif()
+
     ethosu_add_binaries(${target})
 endfunction()
 
