@@ -1,4 +1,4 @@
-/**************************************************************************//**
+/****************************************************************************
  * @file     partition_ARMCM55.h
  * @brief    CMSIS-CORE Initial Setup for Secure / Non-Secure Zones for Armv8.1-M Mainline
  * @version  V1.0.0

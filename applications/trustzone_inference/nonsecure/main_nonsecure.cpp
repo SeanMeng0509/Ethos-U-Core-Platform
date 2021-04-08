@@ -41,7 +41,7 @@ extern "C" void SystemInit() {
 extern "C" {
 
 void _sys_exit(int code) {
-    (void) code;
+    (void)code;
     nonsecure_print("Returning to secure world!");
     /*
      * Make sure we return to secure world when exit by

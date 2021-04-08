@@ -25,6 +25,6 @@ extern "C" void nonsecure_print(const char *p);
 /* Run an inference on the secure side and return status */
 extern "C" int run_secure_inference(void);
 
-typedef int (*funcptr_ns) (void) __attribute__((cmse_nonsecure_call));
+typedef int (*funcptr_ns)(void) __attribute__((cmse_nonsecure_call));
 extern "C" void set_result_function(funcptr_ns callback_fn);
 #endif // SECURE_ENTRIES_H__
