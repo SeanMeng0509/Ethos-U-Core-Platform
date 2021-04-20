@@ -47,7 +47,7 @@ def check_output(args, **kwargs):
 def run_corstone_300(args):
     # Verify supported FVP version
     version = subprocess.check_output(['FVP_Corstone_SSE-300_Ethos-U55', '--version']).decode()
-    supported_version = ['11.13']
+    supported_version = ['11.13', '11.14']
 
     if not [s for s in supported_version if s in version]:
         raise Exception("Incorrect FVP version. Supported versions are '{}'.".format(supported_version))
@@ -63,7 +63,7 @@ def run_corstone_300(args):
             '-C', 'mps3_board.telnetterminal0.start_telnet=0',
             '-C', 'mps3_board.uart0.out_file="-"',
             '-C', 'mps3_board.uart0.unbuffered_output=1',
-            '-C', 'mps3_board.uart0.shutdown_tag="EXITTHESIM"']
+            '-C', 'mps3_board.uart0.shutdown_on_eot=1']
 
     cmd += args.args
 
