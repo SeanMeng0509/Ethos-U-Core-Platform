@@ -176,7 +176,7 @@ void targetSetup() {
     // MPU setup
     const std::vector<ARM_MPU_Region_t> mpuConfig = {
         {
-            // ITCM
+            // ITCM (NS)
             ARM_MPU_RBAR(0x00000000,      // Base
                          ARM_MPU_SH_NON,  // Non-shareable
                          1,               // Read-Only
@@ -186,7 +186,7 @@ void targetSetup() {
                          Mpu::WTRA_index) // Attribute index - Write-Through, Read-allocate
         },
         {
-            // ITCM
+            // ITCM (S)
             ARM_MPU_RBAR(0x10000000,      // Base
                          ARM_MPU_SH_NON,  // Non-shareable
                          1,               // Read-Only
@@ -196,7 +196,17 @@ void targetSetup() {
                          Mpu::WTRA_index) // Attribute index - Write-Through, Read-allocate
         },
         {
-            // FPGA DATA SRAM; BRAM
+            // FPGA DATA SRAM; BRAM (NS)
+            ARM_MPU_RBAR(0x01000000,        // Base
+                         ARM_MPU_SH_NON,    // Non-shareable
+                         0,                 // Read-Write
+                         1,                 // Non-Privileged
+                         0),                // eXecute Never disabled
+            ARM_MPU_RLAR(0x011fffff,        // Limit
+                         Mpu::WBWARA_index) // Attribute index - Write-Back, Write-Allocate, Read-allocate
+        },
+        {
+            // FPGA DATA SRAM; BRAM (S)
             ARM_MPU_RBAR(0x11000000,        // Base
                          ARM_MPU_SH_NON,    // Non-shareable
                          0,                 // Read-Write
@@ -206,7 +216,17 @@ void targetSetup() {
                          Mpu::WBWARA_index) // Attribute index - Write-Back, Write-Allocate, Read-allocate
         },
         {
-            // DTCM
+            // DTCM (NS)
+            ARM_MPU_RBAR(0x20000000,        // Base
+                         ARM_MPU_SH_NON,    // Non-shareable
+                         0,                 // Read-Write
+                         1,                 // Non-Privileged
+                         1),                // eXecute Never enabled
+            ARM_MPU_RLAR(0x2007ffff,        // Limit
+                         Mpu::WBWARA_index) // Attribute index - Write-Back, Write-Allocate, Read-allocate
+        },
+        {
+            // DTCM (S)
             ARM_MPU_RBAR(0x30000000,        // Base
                          ARM_MPU_SH_NON,    // Non-shareable
                          0,                 // Read-Write
@@ -216,7 +236,17 @@ void targetSetup() {
                          Mpu::WBWARA_index) // Attribute index - Write-Back, Write-Allocate, Read-allocate
         },
         {
-            // SSE-300 internal SRAM
+            // SSE-300 internal SRAM (NS)
+            ARM_MPU_RBAR(0x21000000,        // Base
+                         ARM_MPU_SH_NON,    // Non-shareable
+                         0,                 // Read-Write
+                         1,                 // Non-Privileged
+                         1),                // eXecute Never enabled
+            ARM_MPU_RLAR(0x213fffff,        // Limit
+                         Mpu::WBWARA_index) // Attribute index - Write-Back, Write-Allocate, Read-allocate
+        },
+        {
+            // SSE-300 internal SRAM (S)
             ARM_MPU_RBAR(0x31000000,        // Base
                          ARM_MPU_SH_NON,    // Non-shareable
                          0,                 // Read-Write
@@ -226,6 +256,17 @@ void targetSetup() {
                          Mpu::WBWARA_index) // Attribute index - Write-Back, Write-Allocate, Read-allocate
         },
         {
+            // DDR (NS)
+            ARM_MPU_RBAR(0x60000000,        // Base
+                         ARM_MPU_SH_NON,    // Non-shareable
+                         0,                 // Read-Write
+                         1,                 // Non-Privileged
+                         1),                // eXecute Never enabled
+            ARM_MPU_RLAR(0x6fffffff,        // Limit
+                         Mpu::WBWARA_index) // Attribute index - Write-Back, Write-Allocate, Read-allocate
+        },
+        {
+            // DDR (S)
             ARM_MPU_RBAR(0x70000000,        // Base
                          ARM_MPU_SH_NON,    // Non-shareable
                          0,                 // Read-Write
