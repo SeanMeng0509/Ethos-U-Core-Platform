@@ -40,6 +40,9 @@ $ cd build/corstone-300
 $ make
 ```
 
+Please see [README_WINDOWS.md](README_WINDOWS.md) for additional information
+regarding building on a Windows system.
+
 ### Testing
 
 Assuming that the Corstone-300 FVP has been downloaded, installed and placed in
@@ -82,7 +85,7 @@ Date:   Mon Feb 29 12:12:12 2016 +0000
 Title of the commit
 
 Short description of the change.
-   
+
 Signed-off-by: John Doe john.doe@example.org
 Signed-off-by: Foo Bar foo.bar@example.org
 ```
