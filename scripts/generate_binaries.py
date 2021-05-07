@@ -31,8 +31,7 @@ def generate_binaries(args):
         elf = elffile.ELFFile(f)
         for segment in elf.iter_segments():
             if segment['p_type'] == 'PT_LOAD' and segment['p_filesz'] > 0:
-                if not os.path.exists(args.output):
-                    os.makedirs(args.output)
+                os.makedirs(args.output, exist_ok=True)
                 out = os.path.join(
                         args.output,
                         '%s_0x%08x.bin' % (os.path.basename(args.input), segment['p_paddr']))
