@@ -28,7 +28,7 @@ endif()
 
 set(ETHOSU_COMMAND_DEFAULT python3 ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/run_ctest.py -t corstone-300)
 
-option(CPU_CACHE_ENABLE "Enable CPU instruction- and data cache" ON)
+option(CPU_CACHE_ENABLE "Enable CPU instruction- and data cache" OFF)
 
 #############################################################################
 # Project
