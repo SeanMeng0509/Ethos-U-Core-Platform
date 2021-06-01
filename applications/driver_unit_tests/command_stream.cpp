@@ -102,7 +102,7 @@ CommandStream::CommandStream(const DataPointer &_commandStream,
     drv(ethosu_reserve_driver()),
     commandStream(_commandStream), basePointers(_basePointers), pmu(drv, _pmuEvents) {
     // Disable clock gating, else the NPU PMU will be clock gated and report too few cycles
-    ethosu_set_clock_and_power(&drv->dev, ETHOSU_CLOCK_Q_DISABLE, ETHOSU_POWER_Q_DISABLE);
+    ethosu_dev_set_clock_and_power(&drv->dev, ETHOSU_CLOCK_Q_DISABLE, ETHOSU_POWER_Q_DISABLE);
 
     // Use simplified driver setup
     ethosu_set_power_mode(drv, true);
@@ -115,16 +115,16 @@ CommandStream::~CommandStream() {
 
 int CommandStream::run(size_t repeat) {
     // Base pointer array
-    uint64_t baseAddress[ETHOSU_DRIVER_BASEP_INDEXES];
-    size_t baseAddressSize[ETHOSU_DRIVER_BASEP_INDEXES];
-    for (size_t i = 0; i < ETHOSU_DRIVER_BASEP_INDEXES; i++) {
+    uint64_t baseAddress[ETHOSU_BASEP_INDEXES];
+    size_t baseAddressSize[ETHOSU_BASEP_INDEXES];
+    for (size_t i = 0; i < ETHOSU_BASEP_INDEXES; i++) {
         baseAddress[i]     = reinterpret_cast<uint64_t>(basePointers[i].data);
         baseAddressSize[i] = reinterpret_cast<size_t>(basePointers[i].size);
     }
 
     while (repeat-- > 0) {
         int error = ethosu_invoke(
-            drv, commandStream.data, commandStream.size, baseAddress, baseAddressSize, ETHOSU_DRIVER_BASEP_INDEXES);
+            drv, commandStream.data, commandStream.size, baseAddress, baseAddressSize, ETHOSU_BASEP_INDEXES);
 
         if (error != 0) {
             printf("Inference failed. error=%d\n", error);
@@ -134,7 +134,7 @@ int CommandStream::run(size_t repeat) {
         // Wait for interrupt
         while (true) {
             uint16_t status;
-            ethosu_get_status_mask(&drv->dev, &status);
+            ethosu_dev_get_status_mask(&drv->dev, &status);
 
             // Return if NPU raise error status
             if (status & 0xcc) {

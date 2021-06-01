@@ -74,7 +74,7 @@ private:
  * CommandStream
  ****************************************************************************/
 
-using BasePointers = std::array<DataPointer, ETHOSU_DRIVER_BASEP_INDEXES>;
+using BasePointers = std::array<DataPointer, ETHOSU_BASEP_INDEXES>;
 
 class CommandStream {
 public:

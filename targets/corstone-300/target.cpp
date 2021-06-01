@@ -60,7 +60,7 @@ __attribute__((aligned(16), section(".bss.ethosu_scratch"))) uint8_t ethosu_scra
 #endif
 
 #ifdef ETHOSU
-struct ethosu_driver *ethosu0_driver = &ethosu_drv;
+struct ethosu_driver ethosu0_driver;
 #endif
 
 static uintptr_t ethosu_ta_base_addrs[ETHOSU_NPU_COUNT][ETHOSU_NPU_TA_COUNT] = {
@@ -135,7 +135,7 @@ void HardFault_Handler() {
 
 #ifdef ETHOSU
 void ethosuIrqHandler() {
-    ethosu_irq_handler(ethosu0_driver);
+    ethosu_irq_handler(&ethosu0_driver);
 }
 #endif
 
@@ -158,7 +158,7 @@ void targetSetup() {
 
 #ifdef ETHOSU
     // Initialize Ethos-U NPU driver
-    if (ethosu_init(ethosu0_driver,
+    if (ethosu_init(&ethosu0_driver,
                     reinterpret_cast<void *>(ETHOSU_BASE_ADDRESS),
                     ethosu_scratch,
                     ETHOSU_FAST_MEMORY_SIZE,
