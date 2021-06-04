@@ -41,6 +41,9 @@ target_compile_definitions(trustzone_nonsecure PUBLIC TRUSTZONE_NONSECURE)
 # Silence warning on cmse attributes
 target_compile_options(trustzone_nonsecure PRIVATE -Wno-ignored-attributes)
 
+# Add include directory for target application specifics
+target_include_directories(trustzone_nonsecure PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../${ETHOSU_TARGET})
+
 #############################################################################
 # linker configuration
 #############################################################################
