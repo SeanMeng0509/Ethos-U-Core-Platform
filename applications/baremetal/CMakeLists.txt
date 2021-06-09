@@ -20,7 +20,8 @@ set(BAREMETAL_PATH "" CACHE PATH "Path to input, output and network for baremeta
 
 if (IS_DIRECTORY ${BAREMETAL_PATH})
   ethosu_add_executable_test(baremetal_custom PRIVATE
-    SOURCES main.cpp)
+    SOURCES main.cpp
+    LIBRARIES ethosu_monitor)
   target_include_directories(baremetal_custom PRIVATE ${BAREMETAL_PATH})
 endif()
 
