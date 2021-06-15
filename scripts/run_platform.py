@@ -29,8 +29,7 @@ import subprocess
 import sys
 
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
-from tensorflow.lite.python.interpreter import Interpreter
-
+from tensorflow.lite.python.interpreter import Interpreter, OpResolverType
 
 CORE_PLATFORM_PATH = pathlib.Path(__file__).resolve().parents[1]
 
@@ -50,11 +49,11 @@ def build_core_platform(output_folder, target, toolchain):
 
     run_cmd(cmake_cmd)
 
-    make_cmd = ["make", "-C", build_folder, f"-j{multiprocessing.cpu_count()}"]
+    make_cmd = ["make", "-C", build_folder, f"-j{multiprocessing.cpu_count()}", "baremetal_custom"]
     run_cmd(make_cmd)
 
 def generate_reference_data(output_folder, non_optimized_model_path, input_path, expected_output_path):
-    interpreter = Interpreter(model_path=str(non_optimized_model_path.resolve()))
+    interpreter = Interpreter(model_path=str(non_optimized_model_path.resolve()), experimental_op_resolver_type=OpResolverType.BUILTIN_REF)
 
     interpreter.allocate_tensors()
     input_detail  = interpreter.get_input_details()[0]
