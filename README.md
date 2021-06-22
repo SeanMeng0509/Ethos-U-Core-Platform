@@ -23,8 +23,16 @@ downloaded from the Ecosystem page at
 
 ### Building
 
-Building with default settings requires CMake for the configuration and make for
-building. This will produce an elf file which can be run on the FVP.
+Building with default settings requires CMake for the configuration, make for
+building and Python 3 for helper scripts.
+
+Before the first time building, install the required Python modules.
+
+```
+$ pip install -r requirements.txt
+```
+
+The following commands will produce an elf file which can be run on the FVP.
 
 ```
 $ cmake -B build/corstone-300 targets/corstone-300
