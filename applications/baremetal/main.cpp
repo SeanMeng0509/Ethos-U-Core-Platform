@@ -54,16 +54,34 @@ InferenceProcess::InferenceProcess inferenceProcess(TFLuTensorArena, TENSOR_AREN
 
 uint8_t outputData[sizeof(expectedOutputData)] __attribute__((aligned(16), section("output_data_sec")));
 
+#ifndef ETHOSU_PMU_EVENT_0
+#define ETHOSU_PMU_EVENT_0 ETHOSU_PMU_CYCLE
+#endif
+#ifndef ETHOSU_PMU_EVENT_1
+#define ETHOSU_PMU_EVENT_1 ETHOSU_PMU_NPU_ACTIVE
+#endif
+#ifndef ETHOSU_PMU_EVENT_2
+#define ETHOSU_PMU_EVENT_2 ETHOSU_PMU_NO_EVENT
+#endif
+#ifndef ETHOSU_PMU_EVENT_3
+#define ETHOSU_PMU_EVENT_3 ETHOSU_PMU_NO_EVENT
+#endif
+
 #ifdef ETHOSU
 constexpr int32_t EventComponentNo = 0x00;
 namespace {
-std::vector<ethosu_pmu_event_type> pmuEventConfig{ETHOSU_PMU_CYCLE, ETHOSU_PMU_NPU_ACTIVE};
-std::vector<int32_t> eventRecMessageIds{EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_CYCLE),
-                                        EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_NPU_ACTIVE)};
+std::vector<ethosu_pmu_event_type> pmuEventConfig{ethosu_pmu_event_type(ETHOSU_PMU_EVENT_0),
+                                                  ethosu_pmu_event_type(ETHOSU_PMU_EVENT_1),
+                                                  ethosu_pmu_event_type(ETHOSU_PMU_EVENT_2),
+                                                  ethosu_pmu_event_type(ETHOSU_PMU_EVENT_3)};
+std::vector<int32_t> eventRecMessageIds{EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_EVENT_0),
+                                        EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_EVENT_1),
+                                        EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_EVENT_2),
+                                        EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_EVENT_3)};
 
 const uint32_t delayMs = SystemCoreClock / 60ul;
 struct ethosu_driver *ethosuDrv;
-EthosUMonitor ethosuMonitor(eventRecMessageIds, EthosUMonitor::Backend::EVENT_RECORDER);
+EthosUMonitor ethosuMonitor(eventRecMessageIds, EthosUMonitor::Backend::PRINTF);
 } // namespace
 
 extern "C" {
