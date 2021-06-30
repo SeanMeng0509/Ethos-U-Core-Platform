@@ -160,7 +160,11 @@ endfunction()
 
 function(ethosu_get_architecture config)
     string(TOLOWER ${config} config)
-    if(${config} MATCHES "^ethos-(u[0-9]+|uz)-([0-9]+$)")
+
+    if(${config} STREQUAL "none")
+        set(ETHOSU_ARCH "none" PARENT_SCOPE)
+        set(ETHOSU_NUM_MACS 0 PARENT_SCOPE)
+    elseif(${config} MATCHES "^ethos-(u[0-9]+|uz)-([0-9]+$)")
         set(ETHOSU_ARCH ${CMAKE_MATCH_1} PARENT_SCOPE)
         set(ETHOSU_NUM_MACS ${CMAKE_MATCH_2} PARENT_SCOPE)
     else()
