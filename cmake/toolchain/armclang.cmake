@@ -21,6 +21,7 @@ set(TARGET_CPU "cortex-m4" CACHE STRING "Target CPU")
 set(CMAKE_SYSTEM_NAME Generic)
 set(CMAKE_C_COMPILER "armclang")
 set(CMAKE_CXX_COMPILER "armclang")
+set(CMAKE_ASM_COMPILER "armclang")
 set(CMAKE_LINKER "armlink")
 
 # Convert TARGET_CPU=Cortex-M33+nofp+nodsp into
