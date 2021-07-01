@@ -70,7 +70,7 @@
 #endif
 
 #ifndef HEAP_SIZE
-#define HEAP_SIZE 0x8000
+#define HEAP_SIZE 0x10000
 #endif
 
 #if defined(TRUSTZONE_BUILD) && !defined(ETHOSU_TEST)

@@ -232,7 +232,7 @@ int main() {
     // Create inferenceProcess tasks to process the queued jobs
     for (int n = 0; n < NUM_INFERENCE_TASKS; n++) {
         taskParams[n] = ProcessTaskParams(inferenceProcessQueue, inferenceProcessTensorArena[n], arenaSize);
-        ret           = xTaskCreate(inferenceProcessTask, "inferenceProcessTask", 3 * 1024, &taskParams[n], 3, nullptr);
+        ret           = xTaskCreate(inferenceProcessTask, "inferenceProcessTask", 8 * 1024, &taskParams[n], 3, nullptr);
         if (ret != pdPASS) {
             printf("FreeRTOS: Failed to create 'inferenceProcessTask%i'\n", n);
             exit(1);
