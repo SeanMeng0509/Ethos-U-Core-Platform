@@ -84,6 +84,7 @@ add_compile_options(
     -Wnull-dereference
     -Wno-format-extra-args
     -Wno-unused-function
+    -Wno-unused-parameter
     -Wno-unused-label
     -Wno-missing-field-initializers
     -Wno-return-type)

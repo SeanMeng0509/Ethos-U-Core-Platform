@@ -44,6 +44,7 @@ set(CMAKE_CXX_STANDARD 14)
 add_compile_options(
     -mcpu=${TARGET_CPU}
     -mthumb
+    "$<$<CONFIG:DEBUG>:-gdwarf-3>"
     "$<$<COMPILE_LANGUAGE:CXX>:-fno-unwind-tables;-fno-rtti;-fno-exceptions>")
 
 # Compile defines
@@ -80,11 +81,11 @@ add_compile_options(
     -Wsign-compare
     -Wunused
     -Wswitch-default
-#    -Wformat
+    -Wformat
     -Wdouble-promotion
     -Wredundant-decls
     -Wshadow
-#    -Wcast-align
+    -Wcast-align
     -Wnull-dereference
     -Wno-format-extra-args
     -Wno-unused-function
