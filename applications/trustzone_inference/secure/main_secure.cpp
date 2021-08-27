@@ -69,22 +69,22 @@ static int setup_sram0_mpc(const uint32_t baseaddr_s,  /* Secure base address */
     const char *mem_name = "SRAM0";
 
     /* Secure range */
-    const struct mpc_sie_memory_range_t mpc_range_s = {.base         = SRAM0_BASE_S,
-                                                       .limit        = SRAM0_BASE_S + SRAM0_SIZE - 1,
-                                                       .range_offset = 0,
-                                                       .attr         = MPC_SIE_SEC_ATTR_SECURE};
+    const struct mpc_sie_memory_range_t mpc_range_s = {/* base */ SRAM0_BASE_S,
+                                                       /* limit */ SRAM0_BASE_S + SRAM0_SIZE - 1,
+                                                       /* range_offset */ 0,
+                                                       /* attr */ MPC_SIE_SEC_ATTR_SECURE};
 
     /* Non secure range */
-    const struct mpc_sie_memory_range_t mpc_range_ns = {.base         = SRAM0_BASE_NS,
-                                                        .limit        = SRAM0_BASE_NS + SRAM0_SIZE - 1,
-                                                        .range_offset = 0,
-                                                        .attr         = MPC_SIE_SEC_ATTR_NONSECURE};
+    const struct mpc_sie_memory_range_t mpc_range_ns = {/* base */ SRAM0_BASE_NS,
+                                                        /* limit */ SRAM0_BASE_NS + SRAM0_SIZE - 1,
+                                                        /* range_offset */ 0,
+                                                        /* attr */ MPC_SIE_SEC_ATTR_NONSECURE};
 
     /* Consolidated ranges */
     const struct mpc_sie_memory_range_t *mpc_range_list[N_MEM_RANGES] = {&mpc_range_s, &mpc_range_ns};
 
     /* MPC device configuration controller */
-    const struct mpc_sie_dev_cfg_t mpc_dev_cfg = {.base = SRAM0_MPC};
+    const struct mpc_sie_dev_cfg_t mpc_dev_cfg = {SRAM0_MPC};
 
     /* MPC device data */
     struct mpc_sie_dev_data_t mpc_dev_data = {0};
@@ -136,22 +136,22 @@ static int setup_bram_mpc(const uint32_t baseaddr_s,  /* Secure base address */
     const char *mem_name = "BRAM";
 
     /* Secure range */
-    const struct mpc_sie_memory_range_t mpc_range_s = {.base         = BRAM_BASE_S,
-                                                       .limit        = BRAM_BASE_S + BRAM_TOTAL_SIZE - 1,
-                                                       .range_offset = 0,
-                                                       .attr         = MPC_SIE_SEC_ATTR_SECURE};
+    const struct mpc_sie_memory_range_t mpc_range_s = {/* base */ BRAM_BASE_S,
+                                                       /* limit */ BRAM_BASE_S + BRAM_TOTAL_SIZE - 1,
+                                                       /* range_offset */ 0,
+                                                       /* attr */ MPC_SIE_SEC_ATTR_SECURE};
 
     /* Non secure range */
-    const struct mpc_sie_memory_range_t mpc_range_ns = {.base         = BRAM_BASE_NS,
-                                                        .limit        = BRAM_BASE_NS + BRAM_TOTAL_SIZE - 1,
-                                                        .range_offset = 0,
-                                                        .attr         = MPC_SIE_SEC_ATTR_NONSECURE};
+    const struct mpc_sie_memory_range_t mpc_range_ns = {/* base */ BRAM_BASE_NS,
+                                                        /* limit */ BRAM_BASE_NS + BRAM_TOTAL_SIZE - 1,
+                                                        /* range_offset */ 0,
+                                                        /* attr */ MPC_SIE_SEC_ATTR_NONSECURE};
 
     /* Consolidated ranges */
     const struct mpc_sie_memory_range_t *mpc_range_list[N_MEM_RANGES] = {&mpc_range_s, &mpc_range_ns};
 
     /* MPC device configuration controller */
-    const struct mpc_sie_dev_cfg_t mpc_dev_cfg = {.base = BRAM_MPC};
+    const struct mpc_sie_dev_cfg_t mpc_dev_cfg = {BRAM_MPC};
 
     /* MPC device data */
     struct mpc_sie_dev_data_t mpc_dev_data = {0};
