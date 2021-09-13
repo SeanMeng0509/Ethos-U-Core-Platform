@@ -54,16 +54,16 @@ InferenceProcess::InferenceProcess inferenceProcess(TFLuTensorArena, TENSOR_AREN
 
 uint8_t outputData[sizeof(expectedOutputData)] __attribute__((aligned(16), section("output_data_sec")));
 
-#ifndef ETHOSU_PMU_EVENT_0
+#if !(defined(ETHOSU_PMU_EVENT_0) && ETOSU_PMU_EVENT_0 >= 0)
 #define ETHOSU_PMU_EVENT_0 ETHOSU_PMU_CYCLE
 #endif
-#ifndef ETHOSU_PMU_EVENT_1
+#if !(defined(ETHOSU_PMU_EVENT_1) && ETOSU_PMU_EVENT_1 >= 0)
 #define ETHOSU_PMU_EVENT_1 ETHOSU_PMU_NPU_ACTIVE
 #endif
-#ifndef ETHOSU_PMU_EVENT_2
+#if !(defined(ETHOSU_PMU_EVENT_2) && ETOSU_PMU_EVENT_2 >= 0)
 #define ETHOSU_PMU_EVENT_2 ETHOSU_PMU_NO_EVENT
 #endif
-#ifndef ETHOSU_PMU_EVENT_3
+#if !(defined(ETHOSU_PMU_EVENT_3) && ETOSU_PMU_EVENT_3 >= 0)
 #define ETHOSU_PMU_EVENT_3 ETHOSU_PMU_NO_EVENT
 #endif
 
