@@ -65,6 +65,12 @@ elseif("${TARGET_CPU}" MATCHES "\\+nofp")
 elseif("${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "cortex-m33" OR
        "${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "cortex-m55")
     set(FLOAT hard)
+elseif("${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "cortex-m4" OR
+        "${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "cortex-m7")
+    set(FLOAT hard)
+    set(FPU_CONFIG "fpv4-sp-d16")
+    add_compile_options(-mfpu=${FPU_CONFIG})
+    add_link_options(-mfpu=${FPU_CONFIG})
 else()
     set(FLOAT soft)
 endif()
