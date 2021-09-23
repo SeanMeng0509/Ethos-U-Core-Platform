@@ -54,16 +54,23 @@ InferenceProcess::InferenceProcess inferenceProcess(TFLuTensorArena, TENSOR_AREN
 
 uint8_t outputData[sizeof(expectedOutputData)] __attribute__((aligned(16), section("output_data_sec")));
 
-#if !(defined(ETHOSU_PMU_EVENT_0) && ETOSU_PMU_EVENT_0 >= 0)
+#if !defined(ETHOSU_PMU_EVENT_0) || ETHOSU_PMU_EVENT_0 < 0 || ETHOSU_PMU_EVENT_0 >= ETHOSU_PMU_SENTINEL
+#undef ETHOSU_PMU_EVENT_0
 #define ETHOSU_PMU_EVENT_0 ETHOSU_PMU_CYCLE
 #endif
-#if !(defined(ETHOSU_PMU_EVENT_1) && ETOSU_PMU_EVENT_1 >= 0)
+
+#if !defined(ETHOSU_PMU_EVENT_1) || ETHOSU_PMU_EVENT_1 < 0 || ETHOSU_PMU_EVENT_1 >= ETHOSU_PMU_SENTINEL
+#undef ETHOSU_PMU_EVENT_1
 #define ETHOSU_PMU_EVENT_1 ETHOSU_PMU_NPU_ACTIVE
 #endif
-#if !(defined(ETHOSU_PMU_EVENT_2) && ETOSU_PMU_EVENT_2 >= 0)
+
+#if !defined(ETHOSU_PMU_EVENT_2) || ETHOSU_PMU_EVENT_2 < 0 || ETHOSU_PMU_EVENT_2 >= ETHOSU_PMU_SENTINEL
+#undef ETHOSU_PMU_EVENT_2
 #define ETHOSU_PMU_EVENT_2 ETHOSU_PMU_NO_EVENT
 #endif
-#if !(defined(ETHOSU_PMU_EVENT_3) && ETOSU_PMU_EVENT_3 >= 0)
+
+#if !defined(ETHOSU_PMU_EVENT_3) || ETHOSU_PMU_EVENT_3 < 0 || ETHOSU_PMU_EVENT_3 >= ETHOSU_PMU_SENTINEL
+#undef ETHOSU_PMU_EVENT_3
 #define ETHOSU_PMU_EVENT_3 ETHOSU_PMU_NO_EVENT
 #endif
 
