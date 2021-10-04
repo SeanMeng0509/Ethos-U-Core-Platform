@@ -96,6 +96,17 @@ else()
     ETHOSU_ARENA=0)
 endif()
 
+# AXI Timing adaptors
+set(registers MAXR MAXW MAXRW RLATENCY WLATENCY PULSE_ON PULSE_OFF BWCAP PERFCTRL PERFCNT MODE HISTBIN HISTCNT)
+
+foreach(register ${registers})
+    foreach(index RANGE 0 1)
+        set(name ETHOSU_TA_${register}_${index})
+        set(${name} -1 CACHE STRING "${name}")
+        target_compile_definitions(ethosu_target_common INTERFACE ${name}=${${name}})
+    endforeach()
+endforeach()
+
 # Linker script
 set(LINK_FILE platform CACHE STRING "Link file")
 
