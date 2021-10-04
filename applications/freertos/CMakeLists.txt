@@ -16,8 +16,8 @@
 # limitations under the License.
 #
 
-# Exclude this app if freertos target does not exist
-if (NOT TARGET freertos_kernel)
+# Exclude this app if freertos target does not exist or if NPU configuration is not H128
+if (NOT TARGET freertos_kernel OR NOT ETHOSU_TARGET_NPU_CONFIG STREQUAL "ethos-u55-128")
     message("Skipping FreeRTOS application")
     return()
 endif()

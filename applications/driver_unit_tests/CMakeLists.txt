@@ -25,6 +25,12 @@ ethosu_add_executable_test(driver_unit_irq PRIVATE
     SOURCES irq.cpp
     LIBRARIES driver_unit)
 
+# Exclude driver_unit_conv if NPU configuration is not H128
+if (NOT ETHOSU_TARGET_NPU_CONFIG STREQUAL "ethos-u55-128")
+    message("Skipping driver_unit_conv application")
+    return()
+endif()
+
 ethosu_add_executable_test(driver_unit_conv PRIVATE
     SOURCES conv.cpp
     LIBRARIES driver_unit)

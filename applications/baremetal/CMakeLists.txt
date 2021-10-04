@@ -25,17 +25,12 @@ if (IS_DIRECTORY ${BAREMETAL_PATH})
   target_include_directories(baremetal_custom PRIVATE ${BAREMETAL_PATH})
 endif()
 
-ethosu_add_executable_test(baremetal_keyword_cnn PRIVATE
-    SOURCES main.cpp
-    LIBRARIES ethosu_monitor)
-target_include_directories(baremetal_keyword_cnn PRIVATE models/keyword_spotting_cnn_small_int8)
+file(GLOB models LIST_DIRECTORIES true "${CMAKE_CURRENT_SOURCE_DIR}/models/${ETHOSU_TARGET_NPU_CONFIG}/*")
 
-ethosu_add_executable_test(baremetal_keyword_dnn PRIVATE
+foreach(model ${models})
+  get_filename_component(name ${model} NAME)
+  ethosu_add_executable_test(baremetal_${name} PRIVATE
     SOURCES main.cpp
     LIBRARIES ethosu_monitor)
-target_include_directories(baremetal_keyword_dnn PRIVATE models/keyword_spotting_dnn_medium_int8)
-
-ethosu_add_executable_test(baremetal_keyword_ds_dnn PRIVATE
-    SOURCES main.cpp
-    LIBRARIES ethosu_monitor)
-target_include_directories(baremetal_keyword_ds_dnn PRIVATE models/keyword_spotting_ds_dnn_large_clustered_int8)
+  target_include_directories(baremetal_${name} PRIVATE ${model})
+endforeach()
