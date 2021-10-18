@@ -47,7 +47,7 @@ def check_output(args, **kwargs):
 def run_corstone_300(args):
     # Verify supported FVP version
     version = subprocess.check_output(['FVP_Corstone_SSE-300_Ethos-U55', '--version']).decode()
-    supported_version = ['11.13', '11.14', '11.15']
+    supported_version = ['11.13', '11.14', '11.15', '11.16']
 
     if not [s for s in supported_version if s in version]:
         raise Exception("Incorrect FVP version. Supported versions are '{}'.".format(supported_version))
