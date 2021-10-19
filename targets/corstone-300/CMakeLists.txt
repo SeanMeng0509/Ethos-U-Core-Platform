@@ -103,7 +103,10 @@ foreach(register ${registers})
     foreach(index RANGE 0 1)
         set(name ETHOSU_TA_${register}_${index})
         set(${name} -1 CACHE STRING "${name}")
-        target_compile_definitions(ethosu_target_common INTERFACE ${name}=${${name}})
+
+        if (${name} GREATER_EQUAL 0)
+            target_compile_definitions(ethosu_target_common INTERFACE ${name}=${${name}})
+        endif()
     endforeach()
 endforeach()
 

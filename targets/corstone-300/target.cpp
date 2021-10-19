@@ -67,83 +67,107 @@ struct ethosu_driver ethosu0_driver;
  * Timing Adapters
  ****************************************************************************/
 
-#if ETHOSU_TA_MAXR_0 < 0
+#ifndef ETHOSU_TA_MAXR_0
 #define ETHOSU_TA_MAXR_0 0
 #endif
-#if ETHOSU_TA_MAXW_0 < 0
+
+#ifndef ETHOSU_TA_MAXW_0
 #define ETHOSU_TA_MAXW_0 0
 #endif
-#if ETHOSU_TA_MAXRW_0 < 0
+
+#ifndef ETHOSU_TA_MAXRW_0
 #define ETHOSU_TA_MAXRW_0 0
 #endif
-#if ETHOSU_TA_RLATENCY_0 < 0
+
+#ifndef ETHOSU_TA_RLATENCY_0
 #define ETHOSU_TA_RLATENCY_0 0
 #endif
-#if ETHOSU_TA_WLATENCY_0 < 0
+
+#ifndef ETHOSU_TA_WLATENCY_0
 #define ETHOSU_TA_WLATENCY_0 0
 #endif
-#if ETHOSU_TA_PULSE_ON_0 < 0
+
+#ifndef ETHOSU_TA_PULSE_ON_0
 #define ETHOSU_TA_PULSE_ON_0 0
 #endif
-#if ETHOSU_TA_PULSE_OFF_0 < 0
+
+#ifndef ETHOSU_TA_PULSE_OFF_0
 #define ETHOSU_TA_PULSE_OFF_0 0
 #endif
-#if ETHOSU_TA_BWCAP_0 < 0
+
+#ifndef ETHOSU_TA_BWCAP_0
 #define ETHOSU_TA_BWCAP_0 0
 #endif
-#if ETHOSU_TA_PERFCTRL_0 < 0
+
+#ifndef ETHOSU_TA_PERFCTRL_0
 #define ETHOSU_TA_PERFCTRL_0 0
 #endif
-#if ETHOSU_TA_PERFCNT_0 < 0
+
+#ifndef ETHOSU_TA_PERFCNT_0
 #define ETHOSU_TA_PERFCNT_0 0
 #endif
-#if ETHOSU_TA_MODE_0 < 0
-#define ETHOSU_TA_MODE_0 0
+
+#ifndef ETHOSU_TA_MODE_0
+#define ETHOSU_TA_MODE_0 1
 #endif
-#if ETHOSU_TA_HISTBIN_0 < 0
+
+#ifndef ETHOSU_TA_HISTBIN_0
 #define ETHOSU_TA_HISTBIN_0 0
 #endif
-#if ETHOSU_TA_HISTCNT_0 < 0
+
+#ifndef ETHOSU_TA_HISTCNT_0
 #define ETHOSU_TA_HISTCNT_0 0
 #endif
 
-#if ETHOSU_TA_MAXR_1 < 0
+#ifndef ETHOSU_TA_MAXR_1
 #define ETHOSU_TA_MAXR_1 0
 #endif
-#if ETHOSU_TA_MAXW_1 < 0
+
+#ifndef ETHOSU_TA_MAXW_1
 #define ETHOSU_TA_MAXW_1 0
 #endif
-#if ETHOSU_TA_MAXRW_1 < 0
+
+#ifndef ETHOSU_TA_MAXRW_1
 #define ETHOSU_TA_MAXRW_1 0
 #endif
-#if ETHOSU_TA_RLATENCY_1 < 0
+
+#ifndef ETHOSU_TA_RLATENCY_1
 #define ETHOSU_TA_RLATENCY_1 0
 #endif
-#if ETHOSU_TA_WLATENCY_1 < 0
+
+#ifndef ETHOSU_TA_WLATENCY_1
 #define ETHOSU_TA_WLATENCY_1 0
 #endif
-#if ETHOSU_TA_PULSE_ON_1 < 0
+
+#ifndef ETHOSU_TA_PULSE_ON_1
 #define ETHOSU_TA_PULSE_ON_1 0
 #endif
-#if ETHOSU_TA_PULSE_OFF_1 < 0
+
+#ifndef ETHOSU_TA_PULSE_OFF_1
 #define ETHOSU_TA_PULSE_OFF_1 0
 #endif
-#if ETHOSU_TA_BWCAP_1 < 0
+
+#ifndef ETHOSU_TA_BWCAP_1
 #define ETHOSU_TA_BWCAP_1 0
 #endif
-#if ETHOSU_TA_PERFCTRL_1 < 0
+
+#ifndef ETHOSU_TA_PERFCTRL_1
 #define ETHOSU_TA_PERFCTRL_1 0
 #endif
-#if ETHOSU_TA_PERFCNT_1 < 0
+
+#ifndef ETHOSU_TA_PERFCNT_1
 #define ETHOSU_TA_PERFCNT_1 0
 #endif
-#if ETHOSU_TA_MODE_1 < 0
-#define ETHOSU_TA_MODE_1 0
+
+#ifndef ETHOSU_TA_MODE_1
+#define ETHOSU_TA_MODE_1 1
 #endif
-#if ETHOSU_TA_HISTBIN_1 < 0
+
+#ifndef ETHOSU_TA_HISTBIN_1
 #define ETHOSU_TA_HISTBIN_1 0
 #endif
-#if ETHOSU_TA_HISTCNT_1 < 0
+
+#ifndef ETHOSU_TA_HISTCNT_1
 #define ETHOSU_TA_HISTCNT_1 0
 #endif
 
