@@ -48,12 +48,14 @@
  * +-----------------------+-------------+-------------+----+--------------------------------------+
  * | ITCM                  | 0x0000_0000 | 0x0008_0000 | NS | 0x0000_0000; 512 kiB                 |
  * | ITCM                  | 0x1000_0000 | 0x0008_0000 | S  | Secure alias for NS ITCM             |
- * | FPGA Data SRAM; BRAM  | 0x0100_0000 | 0x0040_0000 | NS | 0x0040_0000; 2 MiB                   |
- * | FPGA data SRAM; BRAM  | 0x1100_0000 | 0x0040_0000 | S  | Secure alias for NS BRAM             |
+ * | FPGA Data SRAM; BRAM  | 0x0100_0000 | 0x0010_0000 | NS | 0x0100_0000; 1 MiB                   |
+ * | FPGA data SRAM; BRAM  | 0x1100_0000 | 0x0010_0000 | S  | Secure alias for NS BRAM             |
  * | DTCM                  | 0x2000_0000 | 0x0008_0000 | NS | 512 kiB; 4 banks of 128k each        |
  * | DTCM                  | 0x3000_0000 | 0x0008_0000 | S  | Secure alias for NS DTCM             |
  * | SSE-300 internal SRAM | 0x2100_0000 | 0x0020_0000 | NS | 1 bank of 2 MiB; 3cc latency)        |
  * | SSE-300 internal SRAM | 0x3100_0000 | 0x0020_0000 | S  | Secure alias for NS internal SRAM    |
+ * | QSPI external flash   | 0x2800_0000 | 0x0080_0000 | NS | 8MB                                  |
+ * | QSPI external flash   | 0x3800_0000 | 0x0080_0000 | S  | 8MB                                  |
  * | DDR                   | 0x6000_0000 | 0x1000_0000 | NS | 0x0800_0000; 256 MiB bank            |
  * | DDR                   | 0x7000_0000 | 0x1000_0000 | S  | 0x0C00_0000; 256 MiB bank            |
  * +-----------------------+-------------+-------------+----+--------------------------------------+
@@ -81,9 +83,10 @@ __HEAP_SIZE  = 0x00008000;
 MEMORY
 {
   ITCM  (rx)  : ORIGIN = 0x10000000, LENGTH = 0x00080000
-  BRAM  (rw)  : ORIGIN = 0x11000000, LENGTH = 0x00400000
+  BRAM  (rw)  : ORIGIN = 0x11000000, LENGTH = 0x00100000
   DTCM  (rw)  : ORIGIN = 0x30000000, LENGTH = 0x00080000
   SRAM  (rw)  : ORIGIN = 0x31000000, LENGTH = 0x00200000
+  QSPI  (rw)  : ORIGIN = 0x38000000, LENGTH = 0x00800000
   DDR   (rwx) : ORIGIN = 0x70000000, LENGTH = 0x60000000
 }
 
