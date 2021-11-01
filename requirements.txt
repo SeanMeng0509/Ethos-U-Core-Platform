@@ -1,2 +1,5 @@
 numpy
+pillow
 pyelftools
+tensorflow
+ethos-u-vela
