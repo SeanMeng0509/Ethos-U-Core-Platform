@@ -26,6 +26,8 @@ add_subdirectory(hello_world)
 
 add_subdirectory(threadx_demo)
 
+add_subdirectory(message_handler)
+
 if (CMAKE_CXX_COMPILER_ID STREQUAL "ARMClang")
     # Only armclang supported for now
     add_subdirectory(trustzone_inference)
