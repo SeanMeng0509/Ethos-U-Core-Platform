@@ -64,7 +64,6 @@ function(ethosu_eval_link_options target)
     add_custom_command(
         OUTPUT ${LINK_FILE_OUT}
         DEPENDS ${LINK_FILE_IN}
-        BYPRODUCTS ${LINK_FILE_OUT}
         COMMAND ${CMAKE_C_COMPILER} ${COMPILER_PREPROCESSOR_OPTIONS} -o ${LINK_FILE_OUT} ${LINK_FILE_IN}
         COMMAND_EXPAND_LISTS "-D$<JOIN:${prop},;-D>"
         COMMAND_EXPAND_LISTS "-I$<JOIN:$<TARGET_PROPERTY:${target},INCLUDE_DIRECTORIES>,;-I>"
@@ -148,8 +147,8 @@ function(ethosu_add_binaries target)
     set(SCRIPTS_DIR ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../scripts)
 
     add_custom_command(TARGET ${target} POST_BUILD
-        COMMAND ${SCRIPTS_DIR}/generate_binaries.py --output ./fw $<TARGET_FILE:${target}>
-        BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/fw/*
+        COMMAND ${SCRIPTS_DIR}/generate_binaries.py --output ./fw $<TARGET_FILE:${target}> -d ${target}.d
+        DEPFILE ${CMAKE_CURRENT_BINARY_DIR}/${target}.d
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
         COMMENT "Generate binaries for ${target}")
 endfunction()
