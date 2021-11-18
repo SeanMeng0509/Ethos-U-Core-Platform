@@ -47,7 +47,7 @@ if (CMAKE_SYSTEM_PROCESSOR STREQUAL "cortex-m55")
 endif()
 
 # Define C/C++ standards
-set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 14)
 
 # Compile options
