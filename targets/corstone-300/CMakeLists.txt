@@ -32,9 +32,7 @@ set(ETHOSU_COMMAND_DEFAULT python3 ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/run
 # Project
 #############################################################################
 
-# Note: On Windows systems CMake 3.20.0 might cause issues with errouneous dependency make files.
-#       Issues solved with CMake 3.20.1.
-cmake_minimum_required(VERSION 3.15.6)
+cmake_minimum_required(VERSION 3.20)
 
 project(ethos-u-corstone-300 VERSION 0.0.1)
 
