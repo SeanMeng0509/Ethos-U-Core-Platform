@@ -16,8 +16,10 @@
  * limitations under the License.
  */
 
-#include "uart.h"
+/* Basic CMSDK APB UART driver */
+
 #include "uart_config.h"
+#include "uart_stdout.h"
 #include <stdint.h>
 #include <stdio.h>
 
@@ -28,8 +30,6 @@
 #define CR        0x0D
 #define LF        0x0A
 #define ESC       0x1B
-
-/*------------- Universal Asynchronous Receiver Transmitter (UART) -----------*/
 
 #define __IO volatile
 #define __I  volatile const
@@ -50,8 +50,7 @@ typedef struct {
 #define CMSDK_UART0          ((CMSDK_UART_TypeDef *)CMSDK_UART0_BASE)
 #define CMSDK_UART0_BAUDRATE UART0_BAUDRATE
 
-void uart_init(void) {
-    // SystemCoreClock / 9600
+void UartStdOutInit(void) {
     CMSDK_UART0->BAUDDIV = SYSTEM_CORE_CLOCK / CMSDK_UART0_BAUDRATE;
 
     CMSDK_UART0->CTRL = ((1ul << 0) | /* TX enable */
@@ -59,7 +58,7 @@ void uart_init(void) {
 }
 
 // Output a character
-unsigned char uart_putc(unsigned char my_ch) {
+unsigned char UartPutc(unsigned char my_ch) {
     while ((CMSDK_UART0->STATE & 1))
         ; // Wait if Transmit Holding register is full
 
@@ -75,20 +74,12 @@ unsigned char uart_putc(unsigned char my_ch) {
 }
 
 // Get a character
-unsigned char uart_getc(void) {
+unsigned char UartGetc(void) {
     unsigned char my_ch;
     // unsigned int  cnt;
 
     while ((CMSDK_UART0->STATE & 2) == 0) // Wait if Receive Holding register is empty
-    {
-#if 0
-        cnt = MPS3_FPGAIO->CLK100HZ / 50;
-        if (cnt & 0x8)
-            MPS3_FPGAIO->LED = 0x01 << (cnt & 0x7);
-        else
-            MPS3_FPGAIO->LED = 0x80 >> (cnt & 0x7);
-#endif
-    }
+        ;
 
     my_ch = CMSDK_UART0->DATA;
 
@@ -100,12 +91,12 @@ unsigned char uart_getc(void) {
 }
 
 // Get line from terminal
-unsigned int uart_getline(char *lp, unsigned int len) {
+unsigned int GetLine(char *lp, unsigned int len) {
     unsigned int cnt = 0;
     char c;
 
     do {
-        c = uart_getc();
+        c = UartGetc();
         switch (c) {
         case CNTLQ: /* ignore Control S/Q             */
         case CNTLS:
@@ -115,11 +106,11 @@ unsigned int uart_getline(char *lp, unsigned int len) {
             if (cnt == 0) {
                 break;
             }
-            cnt--;           /* decrement count                */
-            lp--;            /* and line pointer               */
-            uart_putc(0x08); /* echo backspace                 */
-            uart_putc(' ');
-            uart_putc(0x08);
+            cnt--;          /* decrement count                */
+            lp--;           /* and line pointer               */
+            UartPutc(0x08); /* echo backspace                 */
+            UartPutc(' ');
+            UartPutc(0x08);
             fflush(stdout);
             break;
         case ESC:
@@ -131,9 +122,9 @@ unsigned int uart_getline(char *lp, unsigned int len) {
             lp++;  /* increment line pointer         */
             cnt++; /* and count                      */
             c = LF;
-            __attribute__((fallthrough)); /* intentional fallthrough */
+            /* fall through */
         default:
-            uart_putc(*lp = c); /* echo and store character       */
+            UartPutc(*lp = c); /* echo and store character       */
             fflush(stdout);
             lp++;  /* increment line pointer         */
             cnt++; /* and count                      */

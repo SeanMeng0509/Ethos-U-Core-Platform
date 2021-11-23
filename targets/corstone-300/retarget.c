@@ -21,7 +21,7 @@
 #include <string.h>
 #include <time.h>
 
-#include "uart.h"
+#include "uart_stdout.h"
 
 // armclang retargeting
 #if defined(__ARMCC_VERSION) && (__ARMCC_VERSION >= 6100100)
@@ -206,7 +206,7 @@ void RETARGET(_exit)(int return_code) {
              return_code);
 
     while (*p != '\0') {
-        uart_putc(*p++);
+        UartPutc(*p++);
     }
 
     while (1) {}
@@ -259,12 +259,12 @@ int rename(const char *oldn, const char *newn) {
 
 int fputc(int ch, FILE *f) {
     (void)(f);
-    return uart_putc(ch);
+    return UartPutc(ch);
 }
 
 int fgetc(FILE *f) {
     (void)f;
-    return uart_putc(uart_getc());
+    return UartPutc(UartGetc());
 }
 
 #ifndef ferror

@@ -27,6 +27,8 @@ set(TFLU_BUILD_TYPE "release_with_logs" CACHE STRING "Tensorflow Lite Micro buil
 
 add_subdirectory(${ETHOSU_CORE_SOFTWARE_PATH} core_software)
 
+add_subdirectory(../../drivers drivers)
+
 ###############################################################################
 # Target
 #

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,20 +16,21 @@
  * limitations under the License.
  */
 
-#ifndef _UART_STDOUT_H_
-#define _UART_STDOUT_H_
+#include "uart_stdout.h"
 
-#if __cplusplus
-extern "C" {
-#endif
+void UartStdOutInit(void) {}
 
-void uart_init(void);
-unsigned char uart_putc(unsigned char my_ch);
-unsigned char uart_getc(void);
-unsigned int uart_getline(char *lp, unsigned int len);
-
-#if __cplusplus
+unsigned char UartPutc(unsigned char c) {
+    (void)c;
+    return 0;
 }
-#endif
 
-#endif
+unsigned char UartGetc(void) {
+    return 0;
+}
+
+unsigned int GetLine(char *lp, unsigned int len) {
+    (void)lp;
+    (void)len;
+    return 0;
+}

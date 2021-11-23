@@ -121,12 +121,14 @@ ethosu_target_link_options(ethosu_target_link INTERFACE
 # Add drivers
 target_sources(ethosu_target_startup INTERFACE
     retarget.c
-    uart.c
-    target.cpp
-    mpu.cpp)
+    target.cpp)
 
 target_link_libraries(ethosu_target_startup INTERFACE
-    $<$<TARGET_EXISTS:ethosu_core_driver>:ethosu_core_driver;timing_adapter>)
+    $<$<TARGET_EXISTS:ethosu_core_driver>:ethosu_core_driver>
+    mpu
+    timing_adapter
+    ethosu_mhu_dummy
+    ethosu_uart_cmsdk_apb)
 
 if (TARGET ethosu_core_driver)
     target_compile_definitions(ethosu_core_driver PUBLIC

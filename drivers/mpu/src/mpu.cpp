@@ -20,7 +20,7 @@
  * Includes
  ****************************************************************************/
 
-#include "mpu.hpp"
+#include <mpu.hpp>
 
 #include <cachel1_armv7.h>
 #include <inttypes.h>
@@ -71,7 +71,7 @@ void loadAndEnableConfig(ARM_MPU_Region_t const *table, uint32_t cnt) {
     ARM_MPU_Load(0, table, cnt);
 
     // Enable MPU with default priv access to all other regions
-    ARM_MPU_Enable(MPU_CTRL_PRIVDEFENA_Msk);
+    ARM_MPU_Enable((1 << MPU_CTRL_PRIVDEFENA_Pos) & MPU_CTRL_PRIVDEFENA_Msk);
 #endif
 }
 

@@ -29,7 +29,7 @@
 #include "mpu.hpp"
 #include <timing_adapter.h>
 
-#include "uart.h"
+#include "uart_stdout.h"
 
 #include <inttypes.h>
 #include <stdio.h>
@@ -281,7 +281,7 @@ namespace EthosU {
 
 void targetSetup() {
     // Initialize UART driver
-    uart_init();
+    UartStdOutInit();
 
     // Initialize timing adapter(s)
     for (int i = 0; i < ETHOSU_NPU_COUNT; i++) {
