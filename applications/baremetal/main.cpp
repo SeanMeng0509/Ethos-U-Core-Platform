@@ -20,10 +20,9 @@
  * Includes
  ****************************************************************************/
 
-// NPU driver
-#include "ethosu_driver.h"
 // Inference process
 #include "inference_process.hpp"
+
 // System includes
 #include <stdio.h>
 #include <vector>
@@ -34,6 +33,7 @@
 #include "output.h"
 
 #ifdef ETHOSU
+#include <ethosu_driver.h>
 #include <ethosu_monitor.hpp>
 #include <pmu_ethosu.h>
 #endif

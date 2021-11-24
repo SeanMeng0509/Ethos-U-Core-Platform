@@ -16,6 +16,10 @@
 # limitations under the License.
 #
 
+if (NOT TARGET ethosu_core_driver)
+  return()
+endif()
+
 add_library(driver_unit INTERFACE)
 
 target_sources(driver_unit INTERFACE

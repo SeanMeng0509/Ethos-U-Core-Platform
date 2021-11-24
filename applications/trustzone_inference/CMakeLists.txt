@@ -16,7 +16,7 @@
 # limitations under the License.
 #
 
-if (NOT ${ETHOSU_TARGET} STREQUAL "corstone-300")
+if (NOT ${ETHOSU_TARGET} STREQUAL "corstone-300" OR NOT TARGET ethosu_core_driver)
     return()
 endif()
 

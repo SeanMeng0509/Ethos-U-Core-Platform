@@ -17,7 +17,7 @@
 #
 
 # Exclude this app if freertos target does not exist or if NPU configuration is not H128
-if (NOT TARGET freertos_kernel OR NOT ETHOSU_TARGET_NPU_CONFIG STREQUAL "ethos-u55-128")
+if (NOT TARGET freertos_kernel OR NOT TARGET ethosu_core_driver OR NOT ETHOSU_TARGET_NPU_CONFIG STREQUAL "ethos-u55-128")
     message("Skipping FreeRTOS application")
     return()
 endif()
