@@ -87,7 +87,7 @@ static int setup_sram0_mpc(const uint32_t baseaddr_s,  /* Secure base address */
     const struct mpc_sie_dev_cfg_t mpc_dev_cfg = {SRAM0_MPC};
 
     /* MPC device data */
-    struct mpc_sie_dev_data_t mpc_dev_data = {0};
+    struct mpc_sie_dev_data_t mpc_dev_data = {};
 
     /* MPC device itself */
     struct mpc_sie_dev_t mpc_dev = {&mpc_dev_cfg, &mpc_dev_data};
@@ -154,7 +154,7 @@ static int setup_bram_mpc(const uint32_t baseaddr_s,  /* Secure base address */
     const struct mpc_sie_dev_cfg_t mpc_dev_cfg = {BRAM_MPC};
 
     /* MPC device data */
-    struct mpc_sie_dev_data_t mpc_dev_data = {0};
+    struct mpc_sie_dev_data_t mpc_dev_data = {};
 
     /* MPC device itself */
     struct mpc_sie_dev_t mpc_dev = {&mpc_dev_cfg, &mpc_dev_data};

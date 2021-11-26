@@ -375,7 +375,7 @@ void OutgoingMessageHandler::sendErrorRsp(ethosu_core_msg_err &error) {
 }
 
 void OutgoingMessageHandler::readCapabilties(ethosu_core_msg_capabilities_rsp &rsp) {
-    rsp = {0};
+    rsp = {};
 
 #ifdef ETHOSU
     struct ethosu_driver_version version;

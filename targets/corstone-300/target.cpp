@@ -185,6 +185,7 @@ struct timing_adapter_settings ethosu_ta_settings[ETHOSU_NPU_TA_COUNT] = {{ETHOS
                                                                            ETHOSU_TA_PERFCTRL_0,
                                                                            ETHOSU_TA_PERFCNT_0,
                                                                            ETHOSU_TA_MODE_0,
+                                                                           0, // Read only register
                                                                            ETHOSU_TA_HISTBIN_0,
                                                                            ETHOSU_TA_HISTCNT_0},
                                                                           {ETHOSU_TA_MAXR_1,
@@ -198,8 +199,10 @@ struct timing_adapter_settings ethosu_ta_settings[ETHOSU_NPU_TA_COUNT] = {{ETHOS
                                                                            ETHOSU_TA_PERFCTRL_1,
                                                                            ETHOSU_TA_PERFCNT_1,
                                                                            ETHOSU_TA_MODE_1,
+                                                                           0, // Read only register
                                                                            ETHOSU_TA_HISTBIN_1,
                                                                            ETHOSU_TA_HISTCNT_1}};
+
 /****************************************************************************
  * Cache maintenance
  ****************************************************************************/

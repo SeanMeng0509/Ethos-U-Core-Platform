@@ -39,7 +39,7 @@ void dump() {
 #ifdef ARM_MPU_ARMV8_H
     uint32_t mpuRegions = (MPU->TYPE & MPU_TYPE_DREGION_Msk) >> MPU_TYPE_DREGION_Pos;
 
-    printf("MPU available with " PRIu32 " regions.\n", mpuRegions);
+    printf("MPU available with %" PRIu32 " regions.\n", mpuRegions);
 
     printf("    PRIVDEFENA : %lx\n", (MPU->CTRL & MPU_CTRL_PRIVDEFENA_Msk) >> MPU_CTRL_PRIVDEFENA_Pos);
     printf("      HFNMIENA : %lx\n", (MPU->CTRL & MPU_CTRL_HFNMIENA_Msk) >> MPU_CTRL_HFNMIENA_Pos);

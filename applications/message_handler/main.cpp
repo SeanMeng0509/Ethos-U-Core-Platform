@@ -128,9 +128,11 @@ void ethosu_semaphore_give(void *sem) {
 
 namespace {
 
+#ifdef MHU_IRQ
 void mailboxIrqHandler() {
     mailbox.handleMessage();
 }
+#endif
 
 void inferenceTask(void *pvParameters) {
     printf("Starting inference task\n");
