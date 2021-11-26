@@ -17,7 +17,7 @@
 #
 
 # Exclude this app if ThreadX target does not exist
-if (NOT TARGET threadx)
+if (NOT TARGET threadx OR NOT TARGET ethosu_core_driver)
     message("Skipping ThreadX application")
     return()
 endif()
