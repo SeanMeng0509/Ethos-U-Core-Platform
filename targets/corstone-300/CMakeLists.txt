@@ -124,9 +124,8 @@ target_sources(ethosu_target_startup INTERFACE
     target.cpp)
 
 target_link_libraries(ethosu_target_startup INTERFACE
-    $<$<TARGET_EXISTS:ethosu_core_driver>:ethosu_core_driver>
+    $<$<TARGET_EXISTS:ethosu_core_driver>:ethosu_core_driver;timing_adapter>
     mpu
-    timing_adapter
     ethosu_mhu_dummy
     ethosu_uart_cmsdk_apb)
 

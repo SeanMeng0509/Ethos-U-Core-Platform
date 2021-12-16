@@ -18,6 +18,6 @@
 
 #include <target.hpp>
 
-__attribute__((constructor)) void init() {
+__attribute__((constructor(500))) void init() {
     EthosU::targetSetup();
 }
