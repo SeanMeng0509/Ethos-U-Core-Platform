@@ -46,7 +46,7 @@ using namespace InferenceProcess;
 // Nr. of jobs to create per job thread
 #define NUM_JOBS_PER_THREAD 1
 
-#define PROCESS_THREAD_STACK_SIZE   (16 * 1024)
+#define PROCESS_THREAD_STACK_SIZE   (20 * 1024)
 #define SENDER_THREAD_STACK_SIZE    (2 * 1024)
 #define PROCESS_THREAD_CONTEXT_SIZE (sizeof(TX_THREAD))
 #define SENDER_THREAD_CONTEXT_SIZE  (sizeof(TX_THREAD))
