@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -23,6 +23,8 @@
  * Vela optimisation: vela --accelerator-config ethos-u55-128 ds_cnn_clustered.tflite
  * Hexdump: xxd -i ds_cnn_clustered_vela.tflite model.h
  ******************************************************************************************************************/
+
+#define TENSOR_ARENA_SIZE 150000
 
 const char *modelName = "keyword_spotting_ds_cnn_large_clustered_int8";
 
