@@ -28,7 +28,7 @@ extern "C" {
 /** TIMING ADAPTER
  *
  * The timing adapter is an AXI-to-AXI bridge for providing well-defined memory timing
- * to allow performance evaluation of an AXI master. The bridge works by delaying the
+ * to allow performance evaluation of an AXI manager. The bridge works by delaying the
  * responses from the memory according to run-time configurable parameters that can be
  * set in the timing adapter. Parameters include read and write response latencies,
  * no. of outstanding transactions, and a model of interferring traffic.
