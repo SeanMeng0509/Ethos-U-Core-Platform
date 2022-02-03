@@ -64,6 +64,7 @@ set(ETHOSU_COMMAND_DEFAULT ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../
         -t corstone-300
         -a ethos-${ETHOSU_ARCH}
         -m ${ETHOSU_NUM_MACS}
+        $<$<BOOL:ETHOSU_CTEST_TARMAC_TRACE>:--tarmac>
     CACHE INTERNAL "Default test command")
 
 # Enable trustzone support in core_software

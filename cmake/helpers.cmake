@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2020-2021 Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022 Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -110,6 +110,8 @@ endfunction()
 #############################################################################
 # Test
 #############################################################################
+
+set(ETHOSU_CTEST_TARMAC_TRACE OFF CACHE BOOL "Enable to generate tarmac trace files when running ctest")
 
 function(ethosu_add_test target)
     if(NOT BUILD_TESTING)
