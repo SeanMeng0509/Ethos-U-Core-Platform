@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -95,17 +95,9 @@ struct xInferenceJob : public InferenceJob {
                   const vector<DataPtr> &_output,
                   const vector<DataPtr> &_expectedOutput,
                   const size_t _numBytesToPrint,
-                  const vector<uint8_t> &_pmuEventConfig,
-                  const uint32_t _pmuCycleCounterEnable,
+                  void *_userArg,
                   TX_QUEUE *_queue) :
-        InferenceJob(_name,
-                     _networkModel,
-                     _input,
-                     _output,
-                     _expectedOutput,
-                     _numBytesToPrint,
-                     _pmuEventConfig,
-                     _pmuCycleCounterEnable),
+        InferenceJob(_name, _networkModel, _input, _output, _expectedOutput, _numBytesToPrint, _userArg),
         responseQueue(_queue), status(false) {}
 };
 
