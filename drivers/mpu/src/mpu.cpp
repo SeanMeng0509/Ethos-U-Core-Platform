@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2022 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -52,8 +52,8 @@ void dump() {
 #endif
 }
 
-static void initializeAttributes() {
 #ifdef ARM_MPU_ARMV8_H
+static void initializeAttributes() {
     /* Initialize attributes corresponding to the enums defined in mpu.hpp */
     const uint8_t WTRA =
         ARM_MPU_ATTR_MEMORY_(1, 0, 1, 0); // Non-transient, Write-Through, Read-allocate, Not Write-allocate
@@ -61,8 +61,8 @@ static void initializeAttributes() {
 
     ARM_MPU_SetMemAttr(WTRA_index, ARM_MPU_ATTR(WTRA, WTRA));
     ARM_MPU_SetMemAttr(WBWARA_index, ARM_MPU_ATTR(WBWARA, WBWARA));
-#endif
 }
+#endif
 
 void loadAndEnableConfig(ARM_MPU_Region_t const *table, uint32_t cnt) {
 #ifdef ARM_MPU_ARMV8_H
