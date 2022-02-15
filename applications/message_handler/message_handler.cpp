@@ -243,7 +243,7 @@ void InferenceHandler::runInference(ethosu_core_inference_req &req, ethosu_core_
         ofm.push_back(InferenceProcess::DataPtr(reinterpret_cast<void *>(req.ofm[i].ptr), req.ofm[i].size));
     }
 
-    InferenceProcess::InferenceJob job("job", networkModel, ifm, ofm, {}, -1, this);
+    InferenceProcess::InferenceJob job("job", networkModel, ifm, ofm, {}, 0, this);
 
     /*
      * Run inference
