@@ -513,6 +513,7 @@ void InferenceHandler::runInference(ethosu_core_inference_req &req, ethosu_core_
         job.clean();
     }
 
+#if defined(ETHOSU)
     /*
      * Print PMU counters
      */
@@ -528,6 +529,7 @@ void InferenceHandler::runInference(ethosu_core_inference_req &req, ethosu_core_
             printf("ethosu_pmu_cycle_cntr : %" PRIu64 " cycles\n", rsp.pmu_cycle_counter_count);
         }
     }
+#endif
 
     /*
      * Send inference response
@@ -699,6 +701,7 @@ void OutgoingMessageHandler::readCapabilties(ethosu_core_msg_capabilities_rsp &r
 
 } // namespace MessageHandler
 
+#if defined(ETHOSU)
 extern "C" void ethosu_inference_begin(struct ethosu_driver *drv, void *userArg) {
     MessageHandler::InferenceHandler *self = static_cast<MessageHandler::InferenceHandler *>(userArg);
 
@@ -754,3 +757,4 @@ extern "C" void ethosu_inference_end(struct ethosu_driver *drv, void *userArg) {
     // Disable PMU
     ETHOSU_PMU_Disable(drv);
 }
+#endif
