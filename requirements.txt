@@ -1,5 +1,4 @@
-numpy
+ethos-u-vela
 pillow
 pyelftools
-tensorflow
-ethos-u-vela
+tensorflow==2.7.0
