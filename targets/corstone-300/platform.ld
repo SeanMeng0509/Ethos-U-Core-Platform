@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2009-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2009-2022 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -278,9 +278,10 @@ SECTIONS
     *(network_model_sec)
 #endif
     * (expected_output_data_sec)
+    . = ALIGN(4);
   } > DDR :rom_dram
 
-  __eddr_data = ALIGN (16) ;
+  __eddr_data = ALIGN (4) ;
   .sram.data : {
     __sram_data_start__ = .;
     *(.sram.data)
