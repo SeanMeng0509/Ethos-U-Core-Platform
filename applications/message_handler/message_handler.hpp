@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2022 Arm Limited.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -81,6 +81,7 @@ struct OutputMessage {
     EthosU::ethosu_core_msg_type type;
     union {
         EthosU::ethosu_core_inference_rsp inference;
+        EthosU::ethosu_core_network_info_rsp networkInfo;
         EthosU::ethosu_core_msg_err error;
         uint64_t userArg;
     } data;
@@ -99,6 +100,7 @@ private:
     void sendVersionRsp();
     void sendCapabilitiesRsp(uint64_t userArg);
     void sendInferenceRsp(EthosU::ethosu_core_inference_rsp &inference);
+    void sendNetworkInfoRsp(EthosU::ethosu_core_network_info_rsp &networkInfo);
     void readCapabilties(EthosU::ethosu_core_msg_capabilities_rsp &rsp);
 
     MessageQueue::QueueImpl messageQueue;
