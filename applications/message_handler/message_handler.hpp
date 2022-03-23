@@ -59,6 +59,7 @@ private:
     void sendNetworkInfoRsp(uint64_t userArg, EthosU::ethosu_core_network_buffer &network);
     void sendInferenceRsp(EthosU::ethosu_core_inference_rsp &inference);
     void sendFailedInferenceRsp(uint64_t userArg, uint32_t status);
+    void sendCancelInferenceRsp(uint64_t userArg, uint32_t status);
     void readCapabilties(EthosU::ethosu_core_msg_capabilities_rsp &rsp);
 
     MessageQueue::QueueImpl inputMessageQueue;
