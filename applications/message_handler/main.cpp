@@ -148,6 +148,13 @@ void inputMessageTask(void *pvParameters) {
     printf("Starting input message task\n");
 
     IncomingMessageHandler process(*inputMessageQueue.toQueue(), mailbox, inferenceQueue, outputQueue);
+
+#ifdef MHU_IRQ
+    // Register mailbox interrupt handler
+    NVIC_SetVector((IRQn_Type)MHU_IRQ, (uint32_t)&mailboxIrqHandler);
+    NVIC_EnableIRQ((IRQn_Type)MHU_IRQ);
+#endif
+
     process.run();
 }
 
@@ -165,12 +172,6 @@ void outputMessageTask(void *pvParameters) {
 // FreeRTOS application. NOTE: Additional tasks may require increased heap size.
 int main() {
     BaseType_t ret;
-
-#ifdef MHU_IRQ
-    // Register mailbox interrupt handler
-    NVIC_SetVector((IRQn_Type)MHU_IRQ, (uint32_t)&mailboxIrqHandler);
-    NVIC_EnableIRQ((IRQn_Type)MHU_IRQ);
-#endif
 
     if (!mailbox.verifyHardware()) {
         printf("Failed to verify mailbox hardware\n");
