@@ -167,7 +167,7 @@ void *ethosu_semaphore_create(void) {
     TX_SEMAPHORE *semaphore;
 
     semaphore = new TX_SEMAPHORE;
-    status    = tx_semaphore_create(semaphore, nullptr, 1);
+    status    = tx_semaphore_create(semaphore, nullptr, 0);
 
     if (status != TX_SUCCESS) {
         printf("Semaphore create failed, error - %d\n", status);
