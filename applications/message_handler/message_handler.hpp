@@ -27,6 +27,7 @@
 #if defined(ETHOSU)
 #include <ethosu_driver.h>
 #endif
+#include <inference_parser.hpp>
 #include <inference_process.hpp>
 #include <mailbox.hpp>
 
@@ -51,6 +52,7 @@ private:
 
     MessageQueue::QueueImpl messageQueue;
     Mailbox::Mailbox &mailbox;
+    InferenceProcess::InferenceParser parser;
     QueueHandle_t inferenceQueue;
     QueueHandle_t outputQueue;
     SemaphoreHandle_t semaphore;
