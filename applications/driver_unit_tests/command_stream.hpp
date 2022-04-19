@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022 Arm Limited.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -92,6 +92,8 @@ public:
     virtual ~CommandStream();
 
     int run(size_t repeat = 1);
+    int run_async();
+    int wait_async(bool block = true);
 
     DataPointer &getCommandStream();
     BasePointers &getBasePointers();
