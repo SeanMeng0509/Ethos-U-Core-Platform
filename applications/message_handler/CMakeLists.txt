@@ -48,3 +48,8 @@ target_compile_definitions(message_handler PRIVATE
     $<$<BOOL:${MESSAGE_HANDLER_MODEL_1}>:MODEL_1=${MESSAGE_HANDLER_MODEL_1}>
     $<$<BOOL:${MESSAGE_HANDLER_MODEL_2}>:MODEL_2=${MESSAGE_HANDLER_MODEL_2}>
     $<$<BOOL:${MESSAGE_HANDLER_MODEL_3}>:MODEL_3=${MESSAGE_HANDLER_MODEL_3}>)
+
+install(FILES $<TARGET_FILE:message_handler>
+    DESTINATION "lib/firmware"
+    RENAME "arm-${ETHOSU_TARGET_NPU_CONFIG}.fw"
+)
