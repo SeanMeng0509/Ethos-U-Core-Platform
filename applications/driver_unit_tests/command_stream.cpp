@@ -100,14 +100,9 @@ CommandStream::CommandStream(const DataPointer &_commandStream,
                              const BasePointers &_basePointers,
                              const PmuEvents &_pmuEvents) :
     drv(ethosu_reserve_driver()),
-    commandStream(_commandStream), basePointers(_basePointers), pmu(drv, _pmuEvents) {
-
-    // Use simplified driver setup
-    ethosu_set_power_mode(drv, true);
-}
+    commandStream(_commandStream), basePointers(_basePointers), pmu(drv, _pmuEvents) {}
 
 CommandStream::~CommandStream() {
-    ethosu_set_power_mode(drv, false);
     ethosu_release_driver(drv);
 }
 
