@@ -200,11 +200,11 @@ SECTIONS
 
     LONG (LOADADDR(.sram))
     LONG (ADDR(.sram))
-    LONG (SIZEOF(.sram))
+    LONG (SIZEOF(.sram) / 4)
 
     LONG (LOADADDR(.bram))
     LONG (ADDR(.bram))
-    LONG (SIZEOF(.bram))
+    LONG (SIZEOF(.bram) / 4)
 
     __copy_table_end__ = .;
   } > ITCM :rom_exec
@@ -215,10 +215,10 @@ SECTIONS
     __zero_table_start__ = .;
 
     LONG (ADDR(.bss))
-    LONG (SIZEOF(.bss))
+    LONG (SIZEOF(.bss) / 4)
 
     LONG (ADDR(.sram.bss))
-    LONG (SIZEOF(.sram.bss))
+    LONG (SIZEOF(.sram.bss) / 4)
 
     __zero_table_end__ = .;
   } > ITCM :rom_exec
