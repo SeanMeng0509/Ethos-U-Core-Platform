@@ -52,14 +52,14 @@ using namespace MessageHandler;
  ****************************************************************************/
 
 // Nr. of tasks to process inferences with, reserves driver & runs inference (Normally 1 per NPU, but not a must)
-#if defined(ETHOSU_NPU_COUNT)
+#if defined(ETHOSU) && defined(ETHOSU_NPU_COUNT) && ETHOSU_NPU_COUNT > 0
 constexpr size_t NUM_PARALLEL_TASKS = ETHOSU_NPU_COUNT;
 #else
 constexpr size_t NUM_PARALLEL_TASKS = 1;
 #endif
 
 // TensorArena static initialisation
-constexpr size_t arenaSize = TENSOR_ARENA_SIZE / NUM_PARALLEL_TASKS;
+constexpr size_t arenaSize = TENSOR_ARENA_SIZE;
 
 __attribute__((section(".bss.tensor_arena"), aligned(16))) uint8_t tensorArena[NUM_PARALLEL_TASKS][arenaSize];
 

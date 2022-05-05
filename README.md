@@ -54,7 +54,7 @@ $ cmake --build build
 It is also possible to build with a different toolchain.
 
 ```
-$ cmake -B build targets/corstone-300 -DCMAKE_TOOLCHAIN_FILE=$PWD/cmake/toolchain/arm-none-eabi-gcc.cmake
+$ cmake -B build targets/corstone-300 --toolchain $PWD/cmake/toolchain/arm-none-eabi-gcc.cmake
 $ cmake --build build
 ```
 
@@ -62,7 +62,7 @@ $ cmake --build build
 
 Building on a Windows host requires no special tools or shells, and can for
 example be done from a CMD prompt, Git Bash or from the CMake GUI. Only
-requirment is the build tools have been added to the path variable.
+requirement is the build tools have been added to the path variable.
 
 CMake supports a long list of generators, for example Ninja, NMake or Makefiles.
 For Windows Ninja has been verified to work well, but any of the supported
@@ -127,6 +127,23 @@ Same as above but for Ethos-U65 FVP.
 
 ```
 $ FVP_Corstone_SSE-300_Ethos-U65 -C ethosu.num_macs=512 applications/freertos/freertos.elf
+```
+
+## Corstone-310 FVP
+
+Applications for the Corstone-310 FVP are built and tested similarly to the
+Corstone-300.
+
+```
+$ cmake -B build targets/corstone-310
+$ cmake --build build
+```
+
+Assuming the `FVP_Corstone_SSE-310` executable can be found via the PATH
+variable, the unit tests can be executed with `ctest`.
+
+```
+$ ctest --test-dir build
 ```
 
 ## Corstone-300 MPS3 FPGA
