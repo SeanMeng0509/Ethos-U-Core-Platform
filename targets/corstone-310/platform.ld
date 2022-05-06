@@ -145,8 +145,8 @@ SECTIONS
   {
     KEEP(*(.vectors))
     *crt* (.text*)
-    *startup_ARMCM55.c.obj (.text*)
-    *system_ARMCM55.c.obj (.text*)
+    *startup_ARMCM85.c.obj (.text*)
+    *system_ARMCM85.c.obj (.text*)
     *target.cpp.obj (.text*)
 
     KEEP(*(.init))

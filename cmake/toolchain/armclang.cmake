@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2020-2021 Arm Limited. All rights reserved.
+# Copyright (c) 2020-2022 Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -42,7 +42,7 @@ if ("nofp" IN_LIST __CPU_FEATURES)
     string(APPEND __LINK_TARGET ".no_fp")
 endif()
 
-if (CMAKE_SYSTEM_PROCESSOR STREQUAL "cortex-m55")
+if ("${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "cortex-m55")
     set(__LINK_TARGET 8.1-M.Main.dsp)
 endif()
 

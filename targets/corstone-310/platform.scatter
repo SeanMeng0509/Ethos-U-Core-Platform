@@ -115,8 +115,8 @@ APP_IMAGE BRAM_START BRAM_SIZE
     {
         *.o (RESET, +First)
         *(InRoot$$Sections)
-        startup_ARMCM55.o
-        system_ARMCM55.o
+        startup_ARMCM85.o
+        system_ARMCM85.o
         target.o
         .ANY1 (+RO +RW +ZI)
     }
