@@ -98,7 +98,15 @@ void operator delete(void *ptr) {
     vPortFree(ptr);
 }
 
+void operator delete(void *ptr, std::size_t) {
+    vPortFree(ptr);
+}
+
 void operator delete[](void *ptr) {
+    vPortFree(ptr);
+}
+
+void operator delete[](void *ptr, std::size_t) {
     vPortFree(ptr);
 }
 

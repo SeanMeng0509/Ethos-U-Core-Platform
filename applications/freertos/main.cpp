@@ -59,6 +59,34 @@ using namespace InferenceProcess;
 #endif
 
 /****************************************************************************
+ * Override new operators to call in FreeRTOS allocator
+ ****************************************************************************/
+
+void *operator new(size_t size) {
+    return pvPortMalloc(size);
+}
+
+void *operator new[](size_t size) {
+    return pvPortMalloc(size);
+}
+
+void operator delete(void *ptr) {
+    vPortFree(ptr);
+}
+
+void operator delete(void *ptr, std::size_t) {
+    vPortFree(ptr);
+}
+
+void operator delete[](void *ptr) {
+    vPortFree(ptr);
+}
+
+void operator delete[](void *ptr, std::size_t) {
+    vPortFree(ptr);
+}
+
+/****************************************************************************
  * InferenceJob
  ****************************************************************************/
 
