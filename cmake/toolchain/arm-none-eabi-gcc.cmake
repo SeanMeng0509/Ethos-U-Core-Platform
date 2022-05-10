@@ -105,4 +105,6 @@ add_compile_options(
     -Wunused
 
     -Wno-redundant-decls
+
+    -Wno-psabi
 )
