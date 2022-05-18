@@ -173,6 +173,7 @@ int ethosu_semaphore_give(void *sem) {
 /****************************************************************************
  * Application
  ****************************************************************************/
+namespace {
 
 struct TaskParams {
     TaskParams() :
@@ -191,8 +192,6 @@ struct InferenceTaskParams {
     TaskParams *taskParams;
     uint8_t *arena;
 };
-
-namespace {
 
 #ifdef MHU_IRQ
 void mailboxIrqHandler() {
@@ -233,6 +232,13 @@ void messageTask(void *pvParameters) {
     process.run();
 }
 
+/*
+ * Keep task parameters as global data as FreeRTOS resets the stack when the
+ * scheduler is started.
+ */
+TaskParams taskParams;
+InferenceTaskParams infParams[NUM_PARALLEL_TASKS];
+
 } // namespace
 
 // FreeRTOS application. NOTE: Additional tasks may require increased heap size.
@@ -244,16 +250,12 @@ int main() {
         return 1;
     }
 
-    TaskParams taskParams;
-
     // Task for handling incoming /outgoing messages from the remote host
     ret = xTaskCreate(messageTask, "messageTask", 1024, &taskParams, 2, nullptr);
     if (ret != pdPASS) {
         printf("Failed to create 'messageTask'\n");
         return ret;
     }
-
-    InferenceTaskParams infParams[NUM_PARALLEL_TASKS];
 
     // One inference task for each NPU
     for (size_t n = 0; n < NUM_PARALLEL_TASKS; n++) {
