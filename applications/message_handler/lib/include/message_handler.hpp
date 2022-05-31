@@ -24,6 +24,7 @@
 #include "semphr.h"
 
 #include "message_queue.hpp"
+#include "networks.hpp"
 #include <ethosu_core_interface.h>
 #if defined(ETHOSU)
 #include <ethosu_driver.h>
@@ -35,6 +36,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdio>
+#include <inttypes.h>
 #include <list>
 #include <vector>
 
@@ -121,7 +123,8 @@ public:
                            Mailbox::Mailbox &mailbox,
                            std::shared_ptr<Queue<EthosU::ethosu_core_inference_req>> inferenceInputQueue,
                            QueueHandle_t inferenceOutputQueue,
-                           SemaphoreHandle_t messageNotify);
+                           SemaphoreHandle_t messageNotify,
+                           std::shared_ptr<Networks> networks);
 
     void run();
 
@@ -148,6 +151,7 @@ private:
     QueueHandle_t inferenceOutputQueue;
     SemaphoreHandle_t messageNotify;
     EthosU::ethosu_core_msg_capabilities_rsp capabilities;
+    std::shared_ptr<Networks> networks;
 };
 
 class InferenceHandler {
@@ -156,7 +160,8 @@ public:
                      size_t arenaSize,
                      std::shared_ptr<Queue<EthosU::ethosu_core_inference_req>> inferenceInputQueue,
                      QueueHandle_t inferenceOutputQueue,
-                     SemaphoreHandle_t messageNotify);
+                     SemaphoreHandle_t messageNotify,
+                     std::shared_ptr<Networks> networks);
 
     void run();
 
@@ -174,6 +179,7 @@ private:
     InferenceProcess::InferenceProcess inference;
     EthosU::ethosu_core_inference_req *currentReq;
     EthosU::ethosu_core_inference_rsp *currentRsp;
+    std::shared_ptr<Networks> networks;
 };
 
 } // namespace MessageHandler

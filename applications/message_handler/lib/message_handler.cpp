@@ -30,48 +30,10 @@
 #include "semphr.h"
 
 #include <cstring>
-#include <inttypes.h>
 #include <vector>
-
-#define XSTRINGIFY(src) #src
-#define STRINGIFY(src)  XSTRINGIFY(src)
 
 using namespace EthosU;
 using namespace MessageQueue;
-
-/****************************************************************************
- * Models
- ****************************************************************************/
-
-namespace {
-#if defined(__has_include)
-
-#if __has_include(STRINGIFY(MODEL_0))
-namespace Model0 {
-#include STRINGIFY(MODEL_0)
-}
-#endif
-
-#if __has_include(STRINGIFY(MODEL_1))
-namespace Model1 {
-#include STRINGIFY(MODEL_1)
-}
-#endif
-
-#if __has_include(STRINGIFY(MODEL_2))
-namespace Model2 {
-#include STRINGIFY(MODEL_2)
-}
-#endif
-
-#if __has_include(STRINGIFY(MODEL_3))
-namespace Model3 {
-#include STRINGIFY(MODEL_3)
-}
-#endif
-
-#endif
-} // namespace
 
 namespace MessageHandler {
 
@@ -79,75 +41,17 @@ namespace MessageHandler {
  * IncomingMessageHandler
  ****************************************************************************/
 
-namespace {
-bool getNetwork(const ethosu_core_buffer &buffer, void *&data, size_t &size) {
-    data = reinterpret_cast<void *>(buffer.ptr);
-    size = buffer.size;
-    return false;
-}
-
-bool getNetwork(const uint32_t index, void *&data, size_t &size) {
-    switch (index) {
-#if __has_include(STRINGIFY(MODEL_0))
-    case 0:
-        data = reinterpret_cast<void *>(Model0::networkModel);
-        size = sizeof(Model0::networkModel);
-        break;
-#endif
-
-#if __has_include(STRINGIFY(MODEL_1))
-    case 1:
-        data = reinterpret_cast<void *>(Model1::networkModel);
-        size = sizeof(Model1::networkModel);
-        break;
-#endif
-
-#if __has_include(STRINGIFY(MODEL_2))
-    case 2:
-        data = reinterpret_cast<void *>(Model2::networkModel);
-        size = sizeof(Model2::networkModel);
-        break;
-#endif
-
-#if __has_include(STRINGIFY(MODEL_3))
-    case 3:
-        data = reinterpret_cast<void *>(Model3::networkModel);
-        size = sizeof(Model3::networkModel);
-        break;
-#endif
-
-    default:
-        printf("Error: Network model index out of range. index=%" PRIu32 "\n", index);
-        return true;
-    }
-
-    return false;
-}
-
-bool getNetwork(const ethosu_core_network_buffer &buffer, void *&data, size_t &size) {
-    switch (buffer.type) {
-    case ETHOSU_CORE_NETWORK_BUFFER:
-        return getNetwork(buffer.buffer, data, size);
-    case ETHOSU_CORE_NETWORK_INDEX:
-        return getNetwork(buffer.index, data, size);
-    default:
-        printf("Error: Unsupported network model type. type=%" PRIu32 "\n", buffer.type);
-        return true;
-    }
-}
-
-}; // namespace
-
 IncomingMessageHandler::IncomingMessageHandler(
     EthosU::ethosu_core_queue &_inputMessageQueue,
     EthosU::ethosu_core_queue &_outputMessageQueue,
     Mailbox::Mailbox &_mailbox,
     std::shared_ptr<Queue<EthosU::ethosu_core_inference_req>> _inferenceInputQueue,
     QueueHandle_t _inferenceOutputQueue,
-    SemaphoreHandle_t _messageNotify) :
+    SemaphoreHandle_t _messageNotify,
+    std::shared_ptr<Networks> _networks) :
     inputMessageQueue(_inputMessageQueue),
     outputMessageQueue(_outputMessageQueue), mailbox(_mailbox), inferenceInputQueue(_inferenceInputQueue),
-    inferenceOutputQueue(_inferenceOutputQueue), messageNotify(_messageNotify) {
+    inferenceOutputQueue(_inferenceOutputQueue), messageNotify(_messageNotify), networks(_networks) {
     mailbox.registerCallback(handleIrq, reinterpret_cast<void *>(this));
     readCapabilties(capabilities);
 }
@@ -384,7 +288,7 @@ void IncomingMessageHandler::sendNetworkInfoRsp(uint64_t userArg, ethosu_core_ne
     void *buffer;
     size_t size;
 
-    bool failed = getNetwork(network, buffer, size);
+    bool failed = networks->getNetwork(network, buffer, size);
 
     if (!failed) {
         failed = parser.parseModel(buffer,
@@ -467,9 +371,11 @@ InferenceHandler::InferenceHandler(uint8_t *tensorArena,
                                    size_t arenaSize,
                                    std::shared_ptr<Queue<EthosU::ethosu_core_inference_req>> _inferenceInputQueue,
                                    QueueHandle_t _inferenceOutputQueue,
-                                   SemaphoreHandle_t _messageNotify) :
+                                   SemaphoreHandle_t _messageNotify,
+                                   std::shared_ptr<Networks> _networks) :
     inferenceInputQueue(_inferenceInputQueue),
-    inferenceOutputQueue(_inferenceOutputQueue), messageNotify(_messageNotify), inference(tensorArena, arenaSize) {}
+    inferenceOutputQueue(_inferenceOutputQueue), messageNotify(_messageNotify), inference(tensorArena, arenaSize),
+    networks(_networks) {}
 
 void InferenceHandler::run() {
     ethosu_core_inference_req req;
@@ -537,7 +443,7 @@ void InferenceHandler::runInference(ethosu_core_inference_req &req, ethosu_core_
 }
 
 bool InferenceHandler::getInferenceJob(const ethosu_core_inference_req &req, InferenceProcess::InferenceJob &job) {
-    bool failed = getNetwork(req.network, job.networkModel.data, job.networkModel.size);
+    bool failed = networks->getNetwork(req.network, job.networkModel.data, job.networkModel.size);
     if (failed) {
         return true;
     }
