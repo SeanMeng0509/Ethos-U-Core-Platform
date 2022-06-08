@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2022 Arm Limited.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -214,6 +214,7 @@ LOAD_REGION_1 DDR_START DDR_SIZE
         * (input_data_sec)
         * (expected_output_data_sec)
         * (output_data_sec)
+        * (sec_command_stream, sec_weight_data, sec_input_data)
     }
 
     #if (ETHOSU_ARENA == 1)
