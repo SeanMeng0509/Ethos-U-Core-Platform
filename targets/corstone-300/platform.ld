@@ -278,6 +278,10 @@ SECTIONS
     *(network_model_sec)
 #endif
     * (expected_output_data_sec)
+    * (sec_command_stream, sec_weight_data, sec_input_data)
+
+    * (ethosu_core_in_queue)
+    * (ethosu_core_out_queue)
     . = ALIGN(4);
   } > DDR :rom_dram
 

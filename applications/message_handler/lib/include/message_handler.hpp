@@ -42,7 +42,7 @@
 
 namespace MessageHandler {
 
-template <typename T, size_t capacity = 10>
+template <typename T, size_t capacity = 5>
 class Queue {
 public:
     using Predicate = std::function<bool(const T &data)>;
