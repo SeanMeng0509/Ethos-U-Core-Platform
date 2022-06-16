@@ -19,12 +19,14 @@
 add_library(message_handler_lib STATIC)
 
 target_include_directories(message_handler_lib PUBLIC include
-                           PRIVATE ${LINUX_DRIVER_STACK_PATH}/kernel)
+        PRIVATE ${LINUX_DRIVER_STACK_PATH}/kernel)
 
-target_link_libraries(message_handler_lib PUBLIC ethosu_mailbox
+target_link_libraries(message_handler_lib
+        PUBLIC
+        ethosu_mailbox
+        $<$<TARGET_EXISTS:ethosu_core_driver>:ethosu_core_driver>
         PRIVATE
         cmsis_device
-        $<$<TARGET_EXISTS:ethosu_core_driver>:ethosu_core_driver>
         freertos_kernel
         inference_process
         tflu)
