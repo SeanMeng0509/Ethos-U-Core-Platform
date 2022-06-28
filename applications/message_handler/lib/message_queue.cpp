@@ -48,7 +48,7 @@ size_t QueueImpl::available() const {
 }
 
 size_t QueueImpl::capacity() const {
-    return queue.header.size - available();
+    return queue.header.size - available() - 1;
 }
 
 bool QueueImpl::read(uint8_t *dst, uint32_t length) {
