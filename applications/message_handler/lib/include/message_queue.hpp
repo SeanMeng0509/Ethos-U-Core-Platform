@@ -29,7 +29,7 @@ struct Queue {
     EthosU::ethosu_core_queue_header header;
     uint8_t data[SIZE];
 
-    constexpr Queue() : header({SIZE, 0, 0}) {}
+    constexpr Queue() : header({SIZE, 0, {0}, 0}) {}
 
     constexpr EthosU::ethosu_core_queue *toQueue() {
         return reinterpret_cast<EthosU::ethosu_core_queue *>(&header);
