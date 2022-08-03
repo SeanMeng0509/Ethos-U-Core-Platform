@@ -116,14 +116,14 @@ def run_corstone_300(args):
 
 def run_corstone_310(args):
     # Verify supported FVP version
-    version = subprocess.check_output(['FVP_Corstone_SSE-310', '--version']).decode()
-    supported_version = ['11.17']
+    version = subprocess.check_output(['FVP_Corstone_SSE-310_Ethos-U65', '--version']).decode()
+    supported_version = ['11.18']
 
     if not [s for s in supported_version if s in version]:
         raise Exception("Incorrect FVP version. Supported versions are '{}'.".format(supported_version))
 
     # FVP executable
-    cmd = ['FVP_Corstone_SSE-310']
+    cmd = ['FVP_Corstone_SSE-310_Ethos-U65']
 
     # NPU configuration
     cmd += ['-C', 'ethosu.num_macs=' + str(args.macs)]
