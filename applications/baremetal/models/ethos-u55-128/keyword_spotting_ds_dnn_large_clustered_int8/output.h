@@ -18,7 +18,7 @@
 
 /******************************************************************************************************************
  * Model: keyword_spotting_ds_dnn_large_clustered_int8
- * Source: https://github.com/ARM-software/ML-zoo/blob/master/MODEL_LIST.md
+ * Source: https://github.com/ARM-software/ML-zoo/blob/22.02/MODEL_LIST.md
  * Hexdump: python3 -c 'import numpy;i=numpy.load("output.npy");i.tofile("output.bin");' && xxd -i output.bin > output.h
  ******************************************************************************************************************/
 

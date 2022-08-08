@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021 Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2022 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,12 +18,14 @@
 
 /*************************************************************************************
  * Model: keyword_spotting_ds_dnn_large_clustered_int8
- * Source: https://github.com/ARM-software/ML-zoo/blob/master/MODEL_LIST.md
+ * Source: https://github.com/ARM-software/ML-zoo/blob/22.02/MODEL_LIST.md
  * Vela optimisation: vela --accelerator-config ethos-u55-128 ds_dnn_clustered.tflite
  * Hexdump: xxd -i ds_dnn_clustered_vela.tflite model.h
  ************************************************************************************/
 
-#define TENSOR_ARENA_SIZE 75000
+#include <stddef.h>
+
+const size_t tensorArenaSize = 75000;
 
 const char *modelName = "keyword_spotting_ds_dnn_large_clustered_int8";
 
