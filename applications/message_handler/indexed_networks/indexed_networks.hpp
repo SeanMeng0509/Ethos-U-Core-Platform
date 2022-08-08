@@ -65,29 +65,29 @@ public:
         switch (index) {
 #if defined(MODEL_0)
         case 0:
-            data = reinterpret_cast<void *>(Model0::networkModel);
-            size = sizeof(Model0::networkModel);
+            data = reinterpret_cast<void *>(Model0::networkModelData);
+            size = sizeof(Model0::networkModelData);
             break;
 #endif
 
 #if defined(MODEL_1)
         case 1:
-            data = reinterpret_cast<void *>(Model1::networkModel);
-            size = sizeof(Model1::networkModel);
+            data = reinterpret_cast<void *>(Model1::networkModelData);
+            size = sizeof(Model1::networkModelData);
             break;
 #endif
 
 #if defined(MODEL_2)
         case 2:
-            data = reinterpret_cast<void *>(Model2::networkModel);
-            size = sizeof(Model2::networkModel);
+            data = reinterpret_cast<void *>(Model2::networkModelData);
+            size = sizeof(Model2::networkModelData);
             break;
 #endif
 
 #if defined(MODEL_3)
         case 3:
-            data = reinterpret_cast<void *>(Model3::networkModel);
-            size = sizeof(Model3::networkModel);
+            data = reinterpret_cast<void *>(Model3::networkModelData);
+            size = sizeof(Model3::networkModelData);
             break;
 #endif
 

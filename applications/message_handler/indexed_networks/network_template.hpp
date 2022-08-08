@@ -18,6 +18,6 @@
 
 #include <stdint.h>
 
-__attribute__((section(".sram.data"), aligned(16))) uint8_t networkModel[] = {
+__attribute__((section(".sram.data"), aligned(16))) uint8_t networkModelData[] = {
     /* Add network model here */
 };

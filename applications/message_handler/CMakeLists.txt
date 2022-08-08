@@ -32,6 +32,7 @@ set(MESSAGE_HANDLER_ARENA_SIZE 2000000 CACHE STRING "Total size of all message h
 math(EXPR TENSOR_ARENA_SIZE "${MESSAGE_HANDLER_ARENA_SIZE} / ${NUM_ARENAS}")
 
 add_subdirectory(lib)
+add_subdirectory(test)
 
 set(MESSAGE_HANDLER_MODEL_0 "" CACHE STRING "Path to built in model 0")
 set(MESSAGE_HANDLER_MODEL_1 "" CACHE STRING "Path to built in model 1")
