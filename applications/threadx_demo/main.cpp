@@ -48,7 +48,7 @@ using namespace InferenceProcess;
 
 #define MAX_THREAD_NAME_SIZE 128
 
-#define PROCESS_THREAD_STACK_SIZE   (20 * 1024)
+#define PROCESS_THREAD_STACK_SIZE   (32 * 1024)
 #define SENDER_THREAD_STACK_SIZE    (2 * 1024)
 #define PROCESS_THREAD_CONTEXT_SIZE (sizeof(TX_THREAD))
 #define SENDER_THREAD_CONTEXT_SIZE  (sizeof(TX_THREAD))
