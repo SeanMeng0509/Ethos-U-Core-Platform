@@ -52,7 +52,9 @@ add_compile_options(
     -mcpu=${GCC_CPU}
     -mthumb
     "$<$<CONFIG:DEBUG>:-gdwarf-3>"
-    "$<$<COMPILE_LANGUAGE:CXX>:-fno-unwind-tables;-fno-rtti;-fno-exceptions>")
+    "$<$<COMPILE_LANGUAGE:CXX>:-fno-unwind-tables;-fno-rtti;-fno-exceptions>"
+    -fdata-sections
+    -ffunction-sections)
 
 # Compile defines
 add_compile_definitions(
@@ -87,6 +89,8 @@ if (FLOAT)
     add_compile_options(-mfloat-abi=${FLOAT})
     add_link_options(-mfloat-abi=${FLOAT})
 endif()
+
+add_link_options(LINKER:--nmagic,--gc-sections)
 
 # Compilation warnings
 add_compile_options(

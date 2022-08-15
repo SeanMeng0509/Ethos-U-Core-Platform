@@ -28,18 +28,18 @@ void *operator new[](size_t size) {
     return pvPortMalloc(size);
 }
 
-void operator delete(void *ptr) {
+void operator delete(void *ptr) noexcept {
     vPortFree(ptr);
 }
 
-void operator delete(void *ptr, std::size_t) {
+void operator delete(void *ptr, std::size_t) noexcept {
     vPortFree(ptr);
 }
 
-void operator delete[](void *ptr) {
+void operator delete[](void *ptr) noexcept {
     vPortFree(ptr);
 }
 
-void operator delete[](void *ptr, std::size_t) {
+void operator delete[](void *ptr, std::size_t) noexcept {
     vPortFree(ptr);
 }
