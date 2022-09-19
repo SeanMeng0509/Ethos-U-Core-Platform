@@ -182,6 +182,11 @@ LOAD_REGION_BRAM BRAM_START BRAM_SIZE
         * (.sram.data)
     }
 #endif
+
+    TFLM +0
+    {
+        lstm_eval.o
+    }
 }
 
 LOAD_REGION_SRAM SRAM_START SRAM_SIZE

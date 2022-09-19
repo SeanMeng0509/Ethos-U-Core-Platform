@@ -135,7 +135,7 @@ SECTIONS
   .text :
   {
     KEEP(*(.vectors))
-    *(.text*)
+    *(EXCLUDE_FILE(lstm_eval.*) .text*)
 
     KEEP(*(.init))
     KEEP(*(.fini))
@@ -219,8 +219,7 @@ SECTIONS
   {
     __data_start__ = .;
     *(vtable)
-    *(.data)
-    *(.data.*)
+    *(EXCLUDE_FILE(lstm_eval.*) .data .data.*)
 
     . = ALIGN(4);
     /* preinit data */
@@ -289,6 +288,7 @@ SECTIONS
   .sram.data : {
     __sram_data_start__ = .;
     *(.sram.data)
+    lstm_eval.*(.text* .data .data.*)
     __sram_data_end__ = .;
   } > BRAM AT >DDR :rom_dram
 
