@@ -58,16 +58,16 @@ add_link_options(
     --specs=nosys.specs)
 
 # Set floating point unit
-if(${CMAKE_SYSTEM_PROCESSOR} MATCHES "\\+fp")
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "\\+fp")
     set(FLOAT hard)
-elseif(${CMAKE_SYSTEM_PROCESSOR} MATCHES "\\+nofp")
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "\\+nofp")
     set(FLOAT soft)
-elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m33" OR
-       CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m55" OR
-       CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m85")
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m33(\\+|$)" OR
+       CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m55(\\+|$)" OR
+       CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m85(\\+|$)")
     set(FLOAT hard)
-elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m4" OR
-       CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m7")
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m4(\\+|$)" OR
+       CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m7(\\+|$)")
     set(FLOAT hard)
     set(FPU_CONFIG "fpv4-sp-d16")
     add_compile_options(-mfpu=${FPU_CONFIG})
