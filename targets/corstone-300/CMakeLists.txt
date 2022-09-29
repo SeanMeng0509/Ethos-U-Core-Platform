@@ -132,6 +132,11 @@ if (TARGET ethosu_core_driver)
         ETHOSU)
 endif()
 
+if (TARGET event_recorder)
+    target_include_directories(event_recorder BEFORE INTERFACE
+        event_recorder)
+endif()
+
 ###############################################################################
 # Applications
 ###############################################################################

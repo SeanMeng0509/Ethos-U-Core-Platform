@@ -72,20 +72,15 @@ uint8_t outputData[sizeof(expectedOutputData)] __attribute__((aligned(16), secti
 #endif
 
 #ifdef ETHOSU
-constexpr int32_t EventComponentNo = 0x00;
 namespace {
 std::vector<ethosu_pmu_event_type> pmuEventConfig{ethosu_pmu_event_type(ETHOSU_PMU_EVENT_0),
                                                   ethosu_pmu_event_type(ETHOSU_PMU_EVENT_1),
                                                   ethosu_pmu_event_type(ETHOSU_PMU_EVENT_2),
                                                   ethosu_pmu_event_type(ETHOSU_PMU_EVENT_3)};
-std::vector<int32_t> eventRecMessageIds{EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_EVENT_0),
-                                        EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_EVENT_1),
-                                        EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_EVENT_2),
-                                        EventID(EventLevelDetail, EventComponentNo, ETHOSU_PMU_EVENT_3)};
 
-const uint32_t delayMs = SystemCoreClock / 60ul;
+const uint32_t delayMs = SystemCoreClock / 1000ul;
 struct ethosu_driver *ethosuDrv;
-EthosUMonitor ethosuMonitor(eventRecMessageIds, EthosUMonitor::Backend::PRINTF);
+EthosUMonitor ethosuMonitor(EthosUMonitor::Backend::EVENT_RECORDER);
 } // namespace
 
 extern "C" {
