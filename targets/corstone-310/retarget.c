@@ -172,6 +172,15 @@ long RETARGET(_flen)(FILEHANDLE fh) {
     return -1;
 }
 
+#if __ARMCLIB_VERSION >= 6190004
+int RETARGET(_tmpnam2)(char *name, int sig, unsigned maxlen) {
+    (void)name;
+    (void)sig;
+    (void)maxlen;
+
+    return -1;
+}
+#else
 int RETARGET(_tmpnam)(char *name, int sig, unsigned maxlen) {
     (void)name;
     (void)sig;
@@ -179,6 +188,7 @@ int RETARGET(_tmpnam)(char *name, int sig, unsigned maxlen) {
 
     return 1;
 }
+#endif
 
 char *RETARGET(_command_string)(char *cmd, int len) {
     (void)len;
