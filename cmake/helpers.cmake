@@ -96,7 +96,7 @@ function(ethosu_add_executable target)
     endif()
 
     target_link_libraries(${target} PRIVATE
-        ${ARGS_TARGET_LIBRARY} ethosu_core ${ARGS_LIBRARIES})
+        ${ARGS_TARGET_LIBRARY} ${ARGS_LIBRARIES})
 
     ethosu_eval_link_options(${target})
 

@@ -23,13 +23,13 @@ target_include_directories(message_handler_lib PUBLIC include
 
 target_link_libraries(message_handler_lib
         PUBLIC
-        ethosu_mailbox
-        $<$<TARGET_EXISTS:ethosu_core_driver>:ethosu_core_driver>
+                ethosu_mailbox
+                $<$<TARGET_EXISTS:ethosu_core_driver>:ethosu_core_driver>
+                inference_process
         PRIVATE
-        cmsis_device
-        freertos_kernel
-        inference_process
-        tflu)
+                cmsis_device
+                freertos_kernel
+                tflu)
 
 target_sources(message_handler_lib PRIVATE
         message_handler.cpp

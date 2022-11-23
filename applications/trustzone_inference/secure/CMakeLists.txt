@@ -31,7 +31,7 @@ set(TRUSTZONE_SIDE secure)
 
 ethosu_add_executable(trustzone_secure PRIVATE
     SOURCES main_secure.cpp mpc_sie_drv.c
-    LIBRARIES ethosu_target_init)
+    LIBRARIES ethosu_target_init inference_process)
 
 target_compile_definitions(trustzone_secure PUBLIC TRUSTZONE_BUILD)
 target_compile_definitions(trustzone_secure PUBLIC TRUSTZONE_SECURE)

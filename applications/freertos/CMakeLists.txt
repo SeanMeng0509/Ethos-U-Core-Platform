@@ -24,7 +24,7 @@ endif()
 
 ethosu_add_executable_test(freertos PRIVATE
     SOURCES main.cpp
-    LIBRARIES freertos_kernel)
+    LIBRARIES inference_process freertos_kernel)
 target_include_directories(freertos PRIVATE models/mobilenet_v2)
 
 # Use the fast memory to support both 11.12.57 and 11.13.x release

@@ -25,7 +25,7 @@ endif()
 ethosu_add_executable_test(threadx_demo PRIVATE
     SOURCES main.cpp
     SOURCES tx_initialize_low_level.c
-    LIBRARIES threadx)
+    LIBRARIES inference_process threadx)
 target_include_directories(threadx_demo PRIVATE models/mobilenet_v2)
 
 # Use the fast memory to support both 11.12.57 and 11.13.x release
