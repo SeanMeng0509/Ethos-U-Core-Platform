@@ -28,7 +28,7 @@
 
 const size_t tensorArenaSize = 300000;
 
-const char *modelName = "keyword_spotting_ds_cnn_large_clustered_int8";
+static const char modelName[] = "keyword_spotting_ds_cnn_large_clustered_int8";
 
 unsigned char networkModelData[] __attribute__((aligned(16), section("network_model_sec"))) = {
     0x1c, 0x00, 0x00, 0x00, 0x54, 0x46, 0x4c, 0x33, 0x00, 0x00, 0x12, 0x00, 0x1c, 0x00, 0x18, 0x00, 0x14, 0x00, 0x10,
