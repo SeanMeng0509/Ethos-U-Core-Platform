@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Arm Limited.
+ * SPDX-FileCopyrightText: Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -49,7 +49,7 @@ int ethosu_mutex_unlock(void *mutex) {
 }
 
 void *ethosu_semaphore_create(void) {
-    return xSemaphoreCreateBinary();
+    return xSemaphoreCreateCounting(255, 0);
 }
 
 int ethosu_semaphore_take(void *sem) {
@@ -69,11 +69,9 @@ int ethosu_semaphore_give(void *sem) {
             return -1;
         }
     } else {
-        /* A FreeRTOS binary semaphore is fundamentally a queue that can only hold one item. If the queue is full,
-         * xSemaphoreGive will return a pdFALSE value. Ignoring the return value in here, as a semaphore give failure
-         * does not affect the application correctness. */
         if (xSemaphoreGive(handle) != pdTRUE) {
-            // do nothing
+            printf("Error: Failed to give semaphore.\n");
+            return -1;
         }
     }
     return 0;
