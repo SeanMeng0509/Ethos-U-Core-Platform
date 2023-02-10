@@ -20,6 +20,7 @@
  * Includes
  *****************************************************************************/
 
+#include <cinttypes>
 #include <memory>
 #include <stdio.h>
 
@@ -61,7 +62,7 @@ constexpr size_t arenaSize = TENSOR_ARENA_SIZE;
  *****************************************************************************/
 
 extern "C" {
-__attribute__((section(".resource_table"))) ResourceTable resourceTable(8, sizeof(arenaSize *NUM_PARALLEL_TASKS));
+__attribute__((section(".resource_table"))) ResourceTable resourceTable(8, arenaSize *NUM_PARALLEL_TASKS);
 }
 
 /*****************************************************************************
@@ -97,6 +98,11 @@ int main() {
     auto mem            = std::make_shared<MetalIO>();
     auto rproc          = std::make_shared<RProc>(mailbox, resourceTable.table, sizeof(resourceTable), *mem);
     auto messageHandler = std::make_shared<MessageHandler>(*rproc, "ethos-u-0.0");
+
+    printf("TFLM arena. pa=%" PRIx32 ", da=%" PRIx32 ", len=%" PRIx32 "\n",
+           resourceTable.carveout.da,
+           resourceTable.carveout.pa,
+           resourceTable.carveout.len);
 
     std::array<std::shared_ptr<InferenceRunner>, NUM_PARALLEL_TASKS> inferenceRunner;
 
