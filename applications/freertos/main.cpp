@@ -263,7 +263,7 @@ void inferenceSenderTask(void *pvParameters) {
             printf("Error: inferenceSenderTask failed in receive from Q.\n");
             exit(1);
         }
-        printf("inferenceSenderTask: received response for job: %s, status = %u\n",
+        printf("inferenceSenderTask: received response for job: %s, status = %d\n",
                pSendJob->name.c_str(),
                pSendJob->status);
 

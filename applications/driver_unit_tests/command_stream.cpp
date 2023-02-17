@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2022 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright 2021-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -66,7 +66,7 @@ Pmu::Pmu(ethosu_driver *_drv, const PmuEvents &_config) : drv(_drv), config(_con
     // Configure event types
     for (size_t i = 0; i < config.size(); i++) {
         ETHOSU_PMU_Set_EVTYPER(drv, i, config[i]);
-        ETHOSU_PMU_CNTR_Enable(drv, 1 << i);
+        ETHOSU_PMU_CNTR_Enable(drv, 1u << i);
     }
 }
 

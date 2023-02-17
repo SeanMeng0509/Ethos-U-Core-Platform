@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2022 Arm Limited.
+ * SPDX-FileCopyrightText: Copyright 2021-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -288,7 +288,7 @@ int main() {
     // Expected output data
     DataPointer expectedPointer(expected0, sizeof(expected0));
 
-    printf("Running %d iterations using sync API...\n", repeat);
+    printf("Running %u iterations using sync API...\n", repeat);
 
     // Clear PMU
     cs.getPmu().clear();
@@ -312,7 +312,7 @@ int main() {
     printf("\n");
 
     // Test using the async API
-    printf("Running %d iterations using async API...\n", repeat);
+    printf("Running %u iterations using async API...\n", repeat);
 
     // Clear PMU
     cs.getPmu().clear();

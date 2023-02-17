@@ -148,7 +148,7 @@ void ethosu_inference_begin(ethosu_driver *drv, void *userArg) {
     // Configure and enable events
     for (int i = 0; i < numEvents; i++) {
         ETHOSU_PMU_Set_EVTYPER(drv, i, static_cast<ethosu_pmu_event_type>(response->pmu_event_config[i]));
-        ETHOSU_PMU_CNTR_Enable(drv, 1 << i);
+        ETHOSU_PMU_CNTR_Enable(drv, 1u << i);
     }
 
     // Enable cycle counter
