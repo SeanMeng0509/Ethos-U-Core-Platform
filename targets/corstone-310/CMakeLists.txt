@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2020-2022 Arm Limited. All rights reserved.
+# SPDX-FileCopyrightText: Copyright 2020-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -129,11 +129,6 @@ target_link_libraries(ethosu_target_startup INTERFACE
     mpu
     ethosu_mhu_dummy
     ethosu_uart_cmsdk_apb)
-
-if (TARGET ethosu_core_driver)
-    target_compile_definitions(ethosu_core_driver PUBLIC
-        ETHOSU)
-endif()
 
 ###############################################################################
 # Applications

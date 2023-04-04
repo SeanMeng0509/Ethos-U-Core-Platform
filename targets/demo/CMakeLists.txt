@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2022 Arm Limited.
+# SPDX-FileCopyrightText: Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -111,8 +111,6 @@ target_link_libraries(ethosu_target_startup INTERFACE
 
 if (TARGET ethosu_core_driver)
     target_compile_definitions(ethosu_core_driver PUBLIC
-        ETHOSU
-
         # The TFLM arena is accessed over base address 1. The region config
         # controls if the memory transactions are routed over AXI 0 (region config
         # 0 or 1) or AXI 1 (region config 2 or 3).
