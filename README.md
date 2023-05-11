@@ -24,10 +24,10 @@ environment variable.
 ## Building
 
 Building core platform requires a recent version of CMake, a C/C++ cross compiler
-for Arm Cortex-M and Python 3.7+. There are sample toolchain files provided for
+for Arm Cortex-M and Python 3.9+. There are sample toolchain files provided for
 Arm Clang and Arm GCC.
 
-To run the helper scripts Python 3.7+ is required, together with the packages listed in
+To run the helper scripts Python 3.9+ is required, together with the packages listed in
 `requirements.txt`.
 
 ```
