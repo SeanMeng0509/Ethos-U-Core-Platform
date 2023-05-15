@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2021 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright 2020-2021, 2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -43,6 +43,7 @@ using namespace EthosU;
 
 #define ETHOSU_BASE_ADDRESS 0x48102000
 #define ETHOSU_IRQ          56
+#define ETHOSU_IRQ_PRIORITY 5
 
 #define ETHOSU0_TA0_BASE_ADDRESS 0x48103000
 #define ETHOSU0_TA1_BASE_ADDRESS 0x48103200
@@ -312,6 +313,7 @@ void targetSetup() {
 
     // Assumes SCB->VTOR point to RW memory
     NVIC_SetVector(static_cast<IRQn_Type>(ETHOSU_IRQ), (uint32_t)&ethosuIrqHandler);
+    NVIC_SetPriority(static_cast<IRQn_Type>(ETHOSU_IRQ), ETHOSU_IRQ_PRIORITY);
     NVIC_EnableIRQ(static_cast<IRQn_Type>(ETHOSU_IRQ));
 #endif
 
