@@ -179,14 +179,14 @@ int main() {
     auto messageHandler = std::make_shared<MessageHandler>(*rproc, "ethos-u-0.0");
 
     printf("TFLM arena. pa=%" PRIx32 ", da=%" PRIx32 ", len=%" PRIx32 "\n",
-           resourceTable.carveout.da,
            resourceTable.carveout.pa,
+           resourceTable.carveout.da,
            resourceTable.carveout.len);
 
     std::array<std::shared_ptr<InferenceRunner>, NUM_PARALLEL_TASKS> inferenceRunner;
 
     for (size_t i = 0; i < NUM_PARALLEL_TASKS; i++) {
-        auto tensorArena = static_cast<uint8_t *>(messageHandler->physicalToVirtual(resourceTable.carveout.pa));
+        auto tensorArena = reinterpret_cast<uint8_t *>(resourceTable.carveout.da);
 
         inferenceRunner[i] = std::make_shared<InferenceRunner>(&tensorArena[arenaSize * i],
                                                                arenaSize,

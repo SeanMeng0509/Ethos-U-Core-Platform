@@ -1,6 +1,5 @@
 /*
  * SPDX-FileCopyrightText: Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
- *
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -88,15 +87,12 @@ protected:
     void sendCancelInferenceRsp(const uint32_t src, const uint64_t msgId, const EthosU::ethosu_core_status status);
 
     EthosU::ethosu_core_msg_capabilities_rsp getCapabilities() const;
-    bool getNetwork(const EthosU::ethosu_core_network_buffer &buffer, void *&data, size_t &size);
+    bool getNetwork(EthosU::ethosu_core_network_buffer &buffer);
 
     // Tasks returning response messages
     static void responseTask(void *param);
 
 private:
-    bool bufferToVirtual(EthosU::ethosu_core_buffer &buffer);
-    bool networkToVirtual(EthosU::ethosu_core_network_buffer &buffer);
-
     InferenceQueue inferenceQueue;
     ResponseQueue responseQueue;
     EthosU::ethosu_core_msg_capabilities_rsp capabilities;
