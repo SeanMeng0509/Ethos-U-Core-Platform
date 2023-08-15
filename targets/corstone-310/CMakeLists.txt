@@ -59,7 +59,7 @@ project(ethos-u-corstone-310 VERSION 0.0.1)
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/helpers.cmake)
 
 #############################################################################
-# Corstone-Polaris
+# Corstone-310
 #############################################################################
 
 get_filename_component(ETHOSU_TARGET ${CMAKE_CURRENT_SOURCE_DIR} NAME)
@@ -83,7 +83,7 @@ set(TRUSTZONE_BUILD OFF)
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../common target)
 
 target_compile_definitions(ethosu_target_common INTERFACE
-    # Confiugure NPU architecture and number of timing adapters
+    # Configure NPU architecture and number of timing adapters
     ETHOSU_NPU_COUNT=${ETHOSU_TARGET_NPU_COUNT}
     ETHOSU_NPU_TA_COUNT=${ETHOSU_TARGET_NPU_TA_COUNT}
 

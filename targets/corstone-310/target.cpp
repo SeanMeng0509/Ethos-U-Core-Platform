@@ -254,7 +254,7 @@ void HardFault_Handler() {
     struct ExcContext *e;
     uint32_t sp;
 
-    asm volatile("mrs %0, ipsr            \n" // Read IPSR (Exceptio number)
+    asm volatile("mrs %0, ipsr            \n" // Read IPSR (Exception number)
                  "sub %0, #16             \n" // Get it into IRQn_Type range
                  "tst lr, #4              \n" // Select the stack which was in use
                  "ite eq                  \n"

@@ -81,7 +81,7 @@ set(TRUSTZONE_BUILD ON)
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../common target)
 
 target_compile_definitions(ethosu_target_common INTERFACE
-    # Confiugure NPU architecture and number of timing adapters
+    # Configure NPU architecture and number of timing adapters
     ETHOSU_NPU_COUNT=${ETHOSU_TARGET_NPU_COUNT}
     ETHOSU_NPU_TA_COUNT=${ETHOSU_TARGET_NPU_TA_COUNT}
 
