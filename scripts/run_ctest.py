@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# Copyright (c) 2021-2022 Arm Limited. All rights reserved.
-#
+# SPDX-FileCopyrightText: Copyright (c) 2021-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -73,7 +72,7 @@ def run_corstone_300(args):
 
     # Verify supported FVP version
     version = subprocess.check_output([fvp, '--version']).decode()
-    supported_version = ['11.13', '11.14', '11.15', '11.16']
+    supported_version = ['11.16', '11.22']
 
     if not [s for s in supported_version if s in version]:
         raise Exception("Incorrect FVP version. Supported versions are '{}'.".format(supported_version))
