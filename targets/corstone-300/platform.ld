@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2009-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2009-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -134,6 +134,7 @@ SECTIONS
 {
   .text :
   {
+    _vectors = .;
     KEEP(*(.vectors))
     *(.text*)
 
@@ -322,6 +323,8 @@ SECTIONS
     __StackTop = .;
   } > DTCM :null
   PROVIDE(__stack = __StackTop);
+
+  __RAM_segment_used_end__ = .;
 
   /* Check if data + heap + stack exceeds DTCM limit */
   ASSERT(__StackLimit >= __HeapLimit, "region DTCM overflowed with stack")
