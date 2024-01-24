@@ -17,7 +17,7 @@
 #
 
 # Exclude this app if ThreadX target does not exist  or if NPU configuration is not H128
-if (NOT TARGET threadx OR NOT TARGET ethosu_core_driver OR NOT ETHOSU_TARGET_NPU_CONFIG STREQUAL "ethos-u55-128")
+if (NOT TARGET threadx OR NOT TARGET ethosu_core_driver OR NOT ETHOSU_TARGET_NPU_CONFIG STREQUAL "ethos-u55-128" OR NOT ETHOSU_TARGET STREQUAL "corstone-300")
     message("Skipping ThreadX application")
     return()
 endif()
