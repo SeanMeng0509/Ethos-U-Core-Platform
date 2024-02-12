@@ -1,5 +1,5 @@
 #
-# SPDX-FileCopyrightText: Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-FileCopyrightText: Copyright 2022-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -66,7 +66,7 @@ ethosu_add_executable(message_handler_openamp
         openamp-freertos)
 
 target_include_directories(message_handler_openamp PRIVATE
-    ${LINUX_DRIVER_STACK_PATH}/kernel)
+    ${LINUX_DRIVER_STACK_PATH}/kernel/include)
 
 target_compile_definitions(message_handler_openamp PRIVATE
     $<$<BOOL:${ENABLE_REMOTEPROC_TRACE_BUFFER}>:REMOTEPROC_TRACE_BUFFER>
