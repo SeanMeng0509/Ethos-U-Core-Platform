@@ -29,7 +29,7 @@ set(MESSAGE_HANDLER_MODEL_1 "" CACHE STRING "Path to built in model 1")
 set(MESSAGE_HANDLER_MODEL_2 "" CACHE STRING "Path to built in model 2")
 set(MESSAGE_HANDLER_MODEL_3 "" CACHE STRING "Path to built in model 3")
 
-set(MESSAGE_HANDLER_ARENA_SIZE 2000000 CACHE STRING "Total size of all message handler tensor arenas")
+set(MESSAGE_HANDLER_ARENA_SIZE 0x200000 CACHE STRING "Total size of all message handler tensor arenas in bytes (Must be a power of two)")
 
 #############################################################################
 # TFLM arena

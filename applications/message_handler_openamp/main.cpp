@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2022-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -50,11 +50,12 @@ constexpr size_t NUM_PARALLEL_TASKS = 1;
 #endif
 
 #ifndef TENSOR_ARENA_SIZE
-#define TENSOR_ARENA_SIZE 2000000
+#define TENSOR_ARENA_SIZE 0x200000
 #endif
 
 // TensorArena static initialisation
 constexpr size_t arenaSize = TENSOR_ARENA_SIZE;
+static_assert(arenaSize && ((arenaSize & (arenaSize - 1)) == 0), "TENSOR_ARENA_SIZE must be a power of two");
 
 /*****************************************************************************
  * Resource table
