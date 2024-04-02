@@ -160,7 +160,7 @@ int RProc::notify(remoteproc *rproc, uint32_t id) {
  * Rpmsg
  *****************************************************************************/
 
-Rpmsg::Rpmsg(RProc &rproc, const char *const name) {
+Rpmsg::Rpmsg(RProc &rproc, const char *const name) : rvdev({}), rdev(), endpoint({}) {
     struct virtio_device *vdev = rproc.getVDev();
 
     if (vdev->vrings_num != ResourceTable::NUM_VRINGS) {
