@@ -84,6 +84,7 @@ RProc::RProc(Mailbox::Mailbox &_mailbox, resource_table &table, size_t tableSize
 RProc::~RProc() {
     mailbox.deregisterCallback(mailboxCallback, static_cast<void *>(this));
     vTaskDelete(notifyHandle);
+    vSemaphoreDelete(notifySemaphore);
 }
 
 remoteproc *RProc::getRProc() {
