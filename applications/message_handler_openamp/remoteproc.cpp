@@ -44,7 +44,8 @@ void setupRProcMem(remoteproc &rproc,
  *****************************************************************************/
 
 RProc::RProc(Mailbox::Mailbox &_mailbox, resource_table &table, size_t tableSize) :
-    mailbox(_mailbox), ops({}), vdev(nullptr), mems(), regions(), notifySemaphore(xSemaphoreCreateBinary()) {
+    mailbox(_mailbox), ops({}), vdev(nullptr), rsc_mem(), rsc_region(), mems(), regions(),
+    notifySemaphore(xSemaphoreCreateBinary()), notifyHandle() {
     ops.init       = init;       // initialize the remoteproc instance
     ops.remove     = remove;     // remove the remoteproc instance
     ops.handle_rsc = handle_rsc; // handle the vendor specific resource

@@ -51,7 +51,7 @@ InferenceRunner::InferenceRunner(uint8_t *tensorArena,
                                  MessageHandler::InferenceQueue &_inferenceQueue,
                                  MessageHandler::ResponseQueue &_responseQueue) :
     inferenceQueue(_inferenceQueue),
-    responseQueue(_responseQueue), inference(tensorArena, arenaSize) {
+    responseQueue(_responseQueue), inference(tensorArena, arenaSize), taskHandle() {
     BaseType_t ret = xTaskCreate(inferenceTask, "inferenceTask", 8 * 1024, this, 4, &taskHandle);
     if (ret != pdPASS) {
         LOG_ERR("Failed to create inference task");

@@ -109,7 +109,7 @@ bool getIndexedNetwork(const uint32_t index, void *&data, size_t &size) {
  *****************************************************************************/
 
 MessageHandler::MessageHandler(RProc &_rproc, const char *const _name) :
-    Rpmsg(_rproc, _name), capabilities(getCapabilities()) {
+    Rpmsg(_rproc, _name), inferenceQueue(), responseQueue(), capabilities(getCapabilities()), taskHandle() {
     BaseType_t ret = xTaskCreate(responseTask, "responseTask", 1024, this, 3, &taskHandle);
     if (ret != pdPASS) {
         LOG_ERR("Failed to create response task");
