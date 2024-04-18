@@ -45,9 +45,9 @@ struct Message {
         rpmsg.header.msg_id = msgId;
     }
 
-    uint32_t src    = 0;
-    uint32_t length = 0;
-    EthosU::ethosu_rpmsg rpmsg;
+    uint32_t src               = 0;
+    uint32_t length            = 0;
+    EthosU::ethosu_rpmsg rpmsg = {};
 };
 
 /*****************************************************************************
