@@ -1,6 +1,5 @@
 /*
- * Copyright (c) 2021-2022 Arm Limited. All rights reserved.
- *
+ * SPDX-FileCopyrightText: Copyright 2021-2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -224,7 +223,7 @@ void setup_xtgu_ns(uint32_t xtgu_base, uint32_t xtcm_start, uint32_t xtcm_size) 
     uint32_t xtcm_end        = xtcm_start + xtcm_size - 1;
     uint32_t xtcm_address    = xtcm_start;
     uint32_t block_idx_start = (xtcm_address / BLKSZ) / 32;
-    uint32_t block_idx_end;
+    uint32_t block_idx_end   = 0;
 
     while (xtcm_address < xtcm_end) {
         uint32_t block_nbr = xtcm_address / BLKSZ;
