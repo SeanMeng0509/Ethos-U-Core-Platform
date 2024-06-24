@@ -79,6 +79,9 @@ void loadAndEnableConfig(ARM_MPU_Region_t const *table, uint32_t cnt) {
 
     // Enable MPU with default priv access to all other regions
     ARM_MPU_Enable((1 << MPU_CTRL_PRIVDEFENA_Pos) & MPU_CTRL_PRIVDEFENA_Msk);
+#else
+    (void)table;
+    (void)cnt;
 #endif
 }
 
