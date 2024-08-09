@@ -1,4 +1,4 @@
 ethos-u-vela
 pillow
 pyelftools
-tensorflow==2.16.1
+tensorflow==2.17
