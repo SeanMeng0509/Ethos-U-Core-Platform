@@ -1,6 +1,5 @@
 /*
- * Copyright (c) 2019-2022 Arm Limited.
- *
+ * SPDX-FileCopyrightText: Copyright 2019-2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -191,23 +190,30 @@ LOAD_REGION_BRAM BRAM_START BRAM_SIZE
     }
 }
 
+; 2MB SSE-300 SRAM (3 cycles read latency) from M55/U55
 LOAD_REGION_SRAM SRAM_START SRAM_SIZE
 {
-    ; 2MB SSE-300 SRAM (3 cycles read latency) from M55/U55
-    SRAM SRAM_START SRAM_SIZE
-    {
     #if (ETHOSU_MODEL == 0)
-        ; Place network model in SRAM
+    ; Place network model in SRAM
+    MODEL +0 ALIGN 16
+    {
         * (network_model_sec)
+    }
     #endif
 
     #if (ETHOSU_ARENA == 0)
-        ; Place tensor arena in SRAM
+    ; Place tensor arena in SRAM
+    ARENA +0 ALIGN 32
+    {
         * (.bss.tensor_arena)
+    }
     #endif
 
-    ; Place scratch buffer in SRAM
-    * (.bss.ethosu_scratch)
+    ; Reserve fast scratch/fast memory buffer in SRAM
+    ; This is meant to be the "dedicated SRAM" for the NPU
+    FASTMEM +0 UNINIT ALIGN 16
+    {
+        * (.bss.ethosu_scratch)
     }
 }
 
@@ -235,7 +241,7 @@ LOAD_REGION_1 DDR_START DDR_SIZE
 
     #if (ETHOSU_ARENA == 1)
         ; Place tensor arena in DRAM if we have a fast memory area
-        ARENA +0 UNINIT ALIGN 16
+        ARENA +0 UNINIT ALIGN 32
         {
             * (.bss.tensor_arena)
         }

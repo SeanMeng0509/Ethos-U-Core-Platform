@@ -248,7 +248,7 @@ SECTIONS
   .sram.bss :
   {
 #if (ETHOSU_ARENA == 0)
-    . = ALIGN(16);
+    . = ALIGN(32);
     *(.bss.tensor_arena)
 #endif
 
@@ -259,7 +259,7 @@ SECTIONS
   .ddr :
   {
 #if (ETHOSU_ARENA == 1)
-    . = ALIGN(16);
+    . = ALIGN(32);
     *(.bss.tensor_arena)
 #endif
 

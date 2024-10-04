@@ -1,6 +1,5 @@
 /*
- * Copyright (c) 2009-2022 Arm Limited. All rights reserved.
- *
+ * SPDX-FileCopyrightText: Copyright 2009-2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -18,7 +17,8 @@
 
 /*
  * Corstone-310 is the next generation Corstone-300 where the CPU
- * has been upgraded to Cortex-M85.
+ * has been upgraded to Cortex-M85. Do note that timing adapters for the
+ * NPU are not available.
  *
  * This is a simplified picture of the Corstone-310 memory system.
  * Please refer to the Corstone SSE-310 Technical Reference Manual for
@@ -271,7 +271,7 @@ SECTIONS
   .sram.bss :
   {
 #if (ETHOSU_ARENA == 0)
-    . = ALIGN(16);
+    . = ALIGN(32);
     *(.bss.tensor_arena)
 #endif
 
@@ -282,7 +282,7 @@ SECTIONS
   .ddr :
   {
 #if (ETHOSU_ARENA == 1)
-    . = ALIGN(16);
+    . = ALIGN(32);
     *(.bss.tensor_arena)
 #endif
 

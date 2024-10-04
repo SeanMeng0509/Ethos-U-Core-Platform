@@ -1,6 +1,5 @@
 /*
  * SPDX-FileCopyrightText: Copyright 2009-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
- *
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -258,9 +257,10 @@ SECTIONS
 #endif
 
 #if (ETHOSU_ARENA == 0)
+    . = ALIGN(32);
     *(.bss.tensor_arena)
 #endif
-
+    . = ALIGN(16);
     *(.bss.ethosu_scratch);
     *.(output_data_sec)
   } > SRAM :null
@@ -268,7 +268,7 @@ SECTIONS
   .ddr :
   {
 #if (ETHOSU_ARENA == 1)
-    . = ALIGN(16);
+    . = ALIGN(32);
     *(.bss.tensor_arena)
 #endif
 

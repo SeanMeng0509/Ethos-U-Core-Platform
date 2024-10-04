@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2019-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2019-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -125,7 +125,8 @@ char bytePoolName[] = "byte pool";
 ULONG memoryArea[BYTE_POOL_SIZE / sizeof(ULONG)];
 } // namespace
 
-__attribute__((section(".bss.tensor_arena"), aligned(16)))
+// Default to 32 byte alignment for tensor arena due to cache line size
+__attribute__((section(".bss.tensor_arena"), aligned(32)))
 uint8_t inferenceProcessTensorArena[NUM_INFERENCE_THREADS][arenaSize];
 
 /****************************************************************************

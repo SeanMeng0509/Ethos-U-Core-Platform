@@ -56,6 +56,10 @@ target_link_libraries(ethosu_target_link INTERFACE ethosu_target_common)
 # Configuring caches
 if (CPU_CACHE_ENABLE)
     target_compile_definitions(ethosu_target_link INTERFACE CPU_CACHE_ENABLE)
+    # If core_software is available, make sure to set it for that too
+    if (TARGET ethosu_core)
+        target_compile_definitions(ethosu_core INTERFACE CPU_CACHE_ENABLE)
+    endif()
 endif()
 
 # Startup
@@ -78,4 +82,5 @@ message(STATUS "FAST_MEMORY_SIZE                       : ${FAST_MEMORY_SIZE}")
 message(STATUS "MEMORY_MODEL                           : ${MEMORY_MODEL}")
 message(STATUS "MEMORY_ARENA                           : ${MEMORY_ARENA}")
 message(STATUS "TARGET_CPU                             : ${TARGET_CPU}")
+message(STATUS "CPU_CACHE_ENABLE                       : ${CPU_CACHE_ENABLE}")
 message(STATUS "*******************************************************")

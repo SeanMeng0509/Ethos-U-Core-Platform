@@ -43,7 +43,8 @@ funcptr_ns nonsecure_result_checker = 0;
  ****************************************************************************/
 
 #define TENSOR_ARENA_SIZE 0xa0000
-__attribute__((section(".bss.tensor_arena"), aligned(16))) uint8_t TFLuTensorArena[TENSOR_ARENA_SIZE];
+// Default to 32 byte alignment for tensor arena due to cache line size
+__attribute__((section(".bss.tensor_arena"), aligned(32))) uint8_t TFLuTensorArena[TENSOR_ARENA_SIZE];
 
 InferenceProcess::InferenceProcess inferenceProcess(TFLuTensorArena, TENSOR_ARENA_SIZE);
 

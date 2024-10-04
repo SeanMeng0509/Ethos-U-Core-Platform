@@ -120,7 +120,7 @@ APP_IMAGE BRAM_START BRAM_SIZE
 LOAD_REGION_DDR DDR_START DDR_SIZE
 {
     ; Place model and its affiliates in DRAM
-    rom_dram DDR_START
+    rom_dram +0 ALIGN 16
     {
 #if (ETHOSU_MODEL == 1)
         * (network_model_sec)
@@ -135,25 +135,26 @@ LOAD_REGION_DDR DDR_START DDR_SIZE
 
 #if (ETHOSU_ARENA == 1)
     ; Place tensor arena in DRAM if we have a fast memory area
-    ARENA +0 UNINIT ALIGN 16
+    ARENA +0 UNINIT ALIGN 32
     {
         * (.bss.tensor_arena)
     }
 #endif
 
-    SRAM SRAM_START ALIGN 16 SRAM_SIZE
+    SRAM SRAM_START ALIGN 32 SRAM_SIZE
     {
-#if (ETHOSU_MODEL == 0)
-        ; Place network model in SRAM
-        * (network_model_sec)
-#endif
-
 #if (ETHOSU_ARENA == 0)
         ; Place tensor arena in SRAM
         * (.bss.tensor_arena)
 #endif
 
-        ; Place scratch buffer in SRAM
+#if (ETHOSU_MODEL == 0)
+        ; Place network model in SRAM
+        * (network_model_sec)
+#endif
+
+        ; Reserve fast scratch/fast memory buffer in SRAM
+        ; This is meant to be the "dedicated SRAM" for the NPU
         * (.bss.ethosu_scratch)
 
         ; SRAM data

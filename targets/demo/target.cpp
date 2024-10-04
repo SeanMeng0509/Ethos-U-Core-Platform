@@ -1,6 +1,5 @@
 /*
- * Copyright (c) 2022 Arm Limited.
- *
+ * SPDX-FileCopyrightText: Copyright 2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -66,18 +65,8 @@ struct ethosu_driver ethosu0_driver;
 
 #if defined(CPU_CACHE_ENABLE) && defined(__DCACHE_PRESENT) && (__DCACHE_PRESENT == 1U)
 extern "C" {
-void ethosu_flush_dcache(uint32_t *p, size_t bytes) {
-    if (p)
-        SCB_CleanDCache_by_Addr(p, bytes);
-    else
-        SCB_CleanDCache();
-}
-
 void ethosu_invalidate_dcache(uint32_t *p, size_t bytes) {
-    if (p)
-        SCB_InvalidateDCache_by_Addr(p, bytes);
-    else
-        SCB_InvalidateDCache();
+    SCB_InvalidateDCache_by_Addr(p, bytes);
 }
 }
 #endif
@@ -123,8 +112,8 @@ void targetSetup() {
     // TODO Add memory protection unit configuration
     const std::vector<ARM_MPU_Region_t> mpuConfig = {};
 
-    // Setup MPU configuration
-    Mpu::loadAndEnableConfig(&mpuConfig[0], mpuConfig.size());
+    // Setup MPU configuration (disabled call due to empty config)
+    // Mpu::loadAndEnableConfig(&mpuConfig[0], mpuConfig.size());
 
 #if defined(CPU_CACHE_ENABLE) && defined(__DCACHE_PRESENT) && (__DCACHE_PRESENT == 1U)
     SCB_EnableICache();
