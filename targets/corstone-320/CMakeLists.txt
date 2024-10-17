@@ -68,17 +68,22 @@ get_filename_component(ETHOSU_TARGET ${CMAKE_CURRENT_SOURCE_DIR} NAME)
 message("Configuring target ${ETHOSU_TARGET}")
 
 # Enable CTest
-# TODO: Replace command with run_ctest.py script when target is supported.
 include(CTest)
+set(Python3_FIND_STRATEGY LOCATION)
+find_package(Python3 COMPONENTS Interpreter)
 ethosu_get_architecture(${ETHOSU_TARGET_NPU_CONFIG})
-set(ETHOSU_COMMAND_DEFAULT FVP_Corstone_SSE-320
-                            -C mps4_board.subsystem.ethosu.num_macs=${ETHOSU_NUM_MACS}
-                            -C mps4_board.visualisation.disable-visualisation=1
-                            -C vis_hdlcd.disable_visualisation=1
-                            -C mps4_board.telnetterminal0.start_telnet=0
-                            -C mps4_board.uart0.out_file="-"
-                            -C mps4_board.uart0.unbuffered_output=1
-                            -C mps4_board.uart0.shutdown_on_eot=1
+set(ETHOSU_COMMAND_OPTIONS
+        -t corstone-320
+        -a ethos-${ETHOSU_ARCH}
+        -m ${ETHOSU_NUM_MACS}
+        CACHE INTERNAL "Default test command options")
+
+if (ETHOSU_CTEST_TARMAC_TRACE)
+    list(APPEND ETHOSU_COMMAND_OPTIONS "--tarmac")
+endif()
+
+set(ETHOSU_COMMAND_DEFAULT ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/run_ctest.py
+        ${ETHOSU_COMMAND_OPTIONS}
     CACHE INTERNAL "Default test command")
 
 # Disable trustzone support in core_software
