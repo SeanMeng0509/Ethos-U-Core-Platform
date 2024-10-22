@@ -72,13 +72,6 @@ def run_corstone_300(args):
     else:
         raise 'Unsupported NPU arch'
 
-    # Verify minimum supported FVP version
-    version = subprocess.check_output([fvp, '--version']).decode()
-    min_version = '11.16'
-
-    if version < min_version:
-        raise Exception("FVP version too old '{}'. Supported minimum version is '{}'.".format(version, min_version))
-
     # FVP executable
     cmd = [fvp]
 
