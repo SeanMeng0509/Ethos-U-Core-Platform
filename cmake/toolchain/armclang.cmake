@@ -43,12 +43,9 @@ if (CMAKE_SYSTEM_PROCESSOR MATCHES "nofp")
     string(APPEND __LINK_TARGET ".no_fp")
 endif()
 
-if (CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m55")
-    set(__LINK_TARGET 8.1-M.Main.dsp)
-endif()
-
 # Compile options
 add_compile_options(
+    --target=arm-arm-none-eabi
     -mcpu=${CMAKE_SYSTEM_PROCESSOR}
     -mthumb
     "$<$<CONFIG:DEBUG>:-gdwarf-3>"
