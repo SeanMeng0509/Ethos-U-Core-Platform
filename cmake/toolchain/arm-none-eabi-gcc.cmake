@@ -34,6 +34,12 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
+# Use cortex-m55 target for cortex-m52 due to missing compiler support in gcc version < 14
+if (CMAKE_SYSTEM_PROCESSOR MATCHES "cortex-m52")
+    message(WARNING "Compiling for cortex-m55 instead of cortex-m52 due to lack of support in gcc version < 14!")
+    string(REPLACE "cortex-m52" "cortex-m55" CMAKE_SYSTEM_PROCESSOR ${CMAKE_SYSTEM_PROCESSOR})
+endif()
+
 # Compile options
 add_compile_options(
     -mcpu=${CMAKE_SYSTEM_PROCESSOR}
