@@ -24,6 +24,9 @@ set(CMAKE_CXX_COMPILER "armclang")
 set(CMAKE_ASM_COMPILER "armclang")
 set(CMAKE_LINKER "armlink")
 
+# Default to GNU objcopy
+set(CMAKE_OBJCOPY "arm-none-eabi-objcopy")
+
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
