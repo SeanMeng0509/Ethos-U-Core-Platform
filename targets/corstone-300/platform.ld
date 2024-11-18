@@ -154,8 +154,6 @@ SECTIONS
     *(SORT(.dtors.*))
     *(.dtors)
 
-    *(.rodata*)
-
     KEEP(*(.eh_frame*))
   } > ITCM :rom_exec
 
@@ -194,6 +192,10 @@ SECTIONS
     LONG (__eddr_data)
     LONG (__sram_data_start__)
     LONG ((__sram_data_end__ - __sram_data_start__) / 4)
+
+    LONG (__eddr_data + (__sram_data_end__ - __sram_data_start__))
+    LONG (__rodata_start__)
+    LONG ((__rodata_end__ - __rodata_start__) / 4)
 
     __copy_table_end__ = .;
   } > ITCM :rom_exec
@@ -246,7 +248,6 @@ SECTIONS
     . = ALIGN(4);
     /* All data end */
     __data_end__ = .;
-
   } > DTCM :rom_exec
 
   .sram.bss :
@@ -286,12 +287,23 @@ SECTIONS
     . = ALIGN(4);
   } > DDR :rom_dram
 
-  __eddr_data = ALIGN (4) ;
-  .sram.data : {
+  __eddr_data = ALIGN(4);
+  .sram.data :
+  {
     __sram_data_start__ = .;
     *(.sram.data)
+    . = ALIGN(4);
     __sram_data_end__ = .;
   } > BRAM AT >DDR :rom_dram
+
+  .rodata :
+  {
+    __rodata_start__ = .;
+    *(.rodata)
+    *(.rodata.*)
+    . = ALIGN(4);
+    __rodata_end__ = .;
+  } > DTCM AT >DDR :rom_dram
 
   .bss :
   {
