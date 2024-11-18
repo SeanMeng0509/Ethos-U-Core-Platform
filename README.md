@@ -13,9 +13,20 @@ repository.
 # Arm(R) Corstone(TM)-300
 
 The
-[Arm(R) Corstone(TM)-300](https://developer.arm.com/ip-products/subsystem/corstone/corstone-300)
+[Arm(R) Corstone(TM)-300](https://developer.arm.com/Processors/Corstone-300)
 is a reference design of how to to build a secure System on Chip (SoC). A fixed
 virtual platform (FVP) of the Arm Corstone-300 including the Arm Ethos-U can be
+downloaded from the Ecosystem page at
+[developer.arm.com](https://developer.arm.com/tools-and-software/open-source-software/arm-platforms-software/arm-ecosystem-fvps).
+Once installed, make sure to add the path of the FVP executables to your PATH
+environment variable.
+
+# Arm(R) Corstone(TM)-320
+
+The
+[Arm(R) Corstone(TM)-320](https://developer.arm.com/Processors/Corstone-320)
+is a reference design of how to to build a secure System on Chip (SoC). A fixed
+virtual platform (FVP) of the Arm Corstone-320 including the Arm Ethos-U can be
 downloaded from the Ecosystem page at
 [developer.arm.com](https://developer.arm.com/tools-and-software/open-source-software/arm-platforms-software/arm-ecosystem-fvps).
 Once installed, make sure to add the path of the FVP executables to your PATH
@@ -36,11 +47,19 @@ $ pip install -r requirements.txt
 ```
 
 The following commands will compile the platform and produce application elf
-files that can be run on the FVP. If no NPU configuration is specified, the default
-configuration `ethos-u55-128` will be used.
+files that can be run on the Corstone-300 FVP. If no NPU configuration is specified,
+the default configuration `ethos-u55-128` will be used.
 
 ```
 $ cmake -B build targets/corstone-300
+$ cmake --build build
+```
+
+The following is another example targeting the Corstone-320 FVP instead. If no NPU
+configuration is specified, the default configuration `ethos-u85-256` will be used.
+
+```
+$ cmake -B build targets/corstone-320
 $ cmake --build build
 ```
 
@@ -106,16 +125,13 @@ example below:
 $ scripts/run_platform.py --memory_model {sram,dram} --memory_arena {sram,dram} --network-path <.tflite network>
 ```
 
-If not specified, by default the model is placed in DRAM and the arena in SRAM.
-
 ### PMU event counters
 The maximum number of performance counters depends on the hardware. For
-Ethos-U55 and Ethos-U65 this is 4 PMU counters. A full list of the PMU events
+Ethos-U55 and Ethos-U65 the maximum is 4 PMU counters, where as for Ethos-U85
+the maximum number is 8. A full list of the PMU events
 can be found in
-[ethosu55_interface.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu55_interface.h)
-or
-[ethosu65_interface.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu65_interface.h)
-header files. To enable PMU counters the `--pmu` argument can be used as
+[pmu_ethosu.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/include/pmu_ethosu.h)
+header file. To enable PMU counters the `--pmu` argument can be used as
 exemplified below:
 
 ```
@@ -123,14 +139,18 @@ $ scripts/run_platform.py --pmu <event #0> --pmu <event #1> --pmu <event #2> --p
 ```
 
 ### Timing adapters
-The timing adapters are used to introduce latency to AXI transactions. This is
+The timing adapters are used to specify latency of AXI transactions. This is
 useful to emulate memory characteristics of different memory technologies, for
 example when conducting performance measurements. For Corstone-300 there are two
-timing adapters. They are placed at the NPU's AXI interfaces. The script also
+timing adapters that are placed on the NPU's AXI interfaces. For Corstone-320
+there are two user facing timing adapters, one for SRAM (2 or 4 ports) and one
+for EXT (1 or 2 ports), each timing adapter controlling all ports. The script also
 offers configuration of the timing adapters by setting parameters such as number
 of pending transactions, read and write latencies, number of cycles of let
 through or blocked addresses, etc. Please refer to the help message for a more
 extensive list of arguments that can be passed to the script.
+
+Note that Corstone-310 does not contain timing adapters on the NPU AXI interfaces.
 
 ## Corstone-300 FVP
 
@@ -173,7 +193,9 @@ $ FVP_Corstone_SSE-300_Ethos-U65 -C ethosu.num_macs=512 applications/freertos/fr
 ## Corstone-310 FVP
 
 Applications for the Corstone-310 FVP are built and tested similarly to the
-Corstone-300.
+Corstone-300. The Corstone-310 FVP contains a Cortex-M85 CPU and Ethos-U55 NPU.
+Note that Corstone-310 does not contain timing adapters on the NPU AXI interfaces,
+thus this platform might not be suitable for performance measurements.
 
 ```
 $ cmake -B build targets/corstone-310
@@ -181,6 +203,23 @@ $ cmake --build build
 ```
 
 Assuming the `FVP_Corstone_SSE-310` executable can be found via the PATH
+variable, the unit tests can be executed with `ctest`.
+
+```
+$ ctest --test-dir build
+```
+
+## Corstone-320 FVP
+
+Applications for the Corstone-320 FVP are built and tested similarly to the
+Corstone-300. The Corstone-320 FVP contains a Cortex-M85 CPU and Ethos-U85 NPU.
+
+```
+$ cmake -B build targets/corstone-320
+$ cmake --build build
+```
+
+Assuming the `FVP_Corstone_SSE-320` executable can be found via the PATH
 variable, the unit tests can be executed with `ctest`.
 
 ```
@@ -253,15 +292,24 @@ IFM, OFM, temporary data etc. Please note that the IFM and OFM are located
 The placement of the model and arena has a big impact on the performance. There
 are three configurations that make sense for most systems.
 
-| Model      | Arena      | Spilling | Note           |
-|------------|------------|----------|----------------|
-| SRAM       | SRAM       | No       |                |
-| Flash/DRAM | SRAM       | No       |                |
-| Flash/DRAM | Flash/DRAM | Yes      | Ethos-U65 only |
+| Model      | Arena      | Spilling | Note               |
+|------------|------------|----------|--------------------|
+| SRAM       | SRAM       | No       |                    |
+| Flash/DRAM | SRAM       | No       |                    |
+| Flash/DRAM | Flash/DRAM | Yes      | Ethos-U65/U85 only |
 
-Spilling is only available for Ethos-U65 and means that the TFLM model and arena
-are placed in slower memory like flash or DRAM, with a smaller *fast memory*
+Spilling is only available for Ethos-U65/U85 and means that the TFLM model and
+arena are placed in slower memory like flash or DRAM, with a smaller *fast memory*
 buffer placed in faster memory like SRAM.
+
+## AXI interfaces
+For Ethos-U55 and Ethos-U65, there are two AXI interfaces referenced in this
+document as AXI interface 0 and 1. For Ethos-U85 there are two AXI interfaces
+referenced as AXI SRAM and AXI EXT. Depending on configuration, the Ethos-U85
+has between 2 and 4 AXI SRAM ports, and 1 or 2 AXI EXT ports. Within this
+documentation where references are made to AXI interface 0, for U85 context
+it is equivalent to AXI SRAM, and AXI interface 1 in the same context is equivalent
+to AXI EXT.
 
 ## Model and arena in SRAM
 
@@ -274,7 +322,7 @@ model to flash/DRAM. The performance penalty depends on the network and will
 need to be measured. For example weight bound networks will experience a larger
 performance drop than MAC bound networks.
 
-## Model and arena in flash/DRAM (Ethos-U65 only)
+## Model and arena in flash/DRAM (Ethos-U65/U85 only)
 
 Moving both model and arena to flash/DRAM comes with quite a hefty performance
 penalty. To mitigate some of this *spilling* can be used.
@@ -287,7 +335,7 @@ the spilling buffer.
 
 Some of the data stored in the spilling buffer must be copied back to the arena,
 which is done as DMA transfer over AXI interface 1. This is only supported by
-Ethos-U65, because Ethos-U55 is equipped with a readonly AXI 1 interface.
+Ethos-U65/Ethos-U85, as Ethos-U55 is equipped with a readonly AXI 1 interface.
 
 ## NPU region configuration
 
@@ -300,6 +348,7 @@ the spilling buffer routed over interface 0. This will ensure that slow memory
 transactions are routed over AXI interface 1 and fast memory transactions over
 AXI interface 0.
 
+*Ethos-U65:*
 The routing of the arena is controlled by define `NPU_REGIONCFG_1`. This define
 is declared in
 [ethosu_config_u55.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u55.h)
@@ -314,6 +363,14 @@ The routing of the model is controlled by `NPU_REGIONCFG_0` and the spilling
 buffer by `NPU_REGIONCFG_2`. For most use cases these configurations should not
 need to be changed.
 
+*Ethos-U85:*
+The configuration looks very similar to Ethos-U65, however the `NPU_REGIONCFG_x`
+macros control does not directly map to different AXI interfaces, but maps to
+which `NPU_MEM_ATTR_[0-3]` index to use. The AXI interface configuration is
+configured using the `NPU_MEM_ATTR_[0-3]` macro in
+[ethosu_config_u85.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u85.h)
+Please refer to the NPU documentation for more information about memory attributes.
+
 ## NPU burst length
 
 The NPU issues DMA bursts over the AXI interfaces. The burst length is defined
@@ -321,7 +378,11 @@ by the `AXI_LIMIT<nr>_MAX_BEATS_BYTES` in
 [ethosu_config_u55.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u55.h)
 or
 [ethosu_config_u65.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u65.h)
-and is by default set to its minimum value.
+or for Ethos-U85 it is configured by `AXI_LIMIT_<SRAM|EXT>_MAX_BEATS` in
+[ethosu_config_u85.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u85.h)
+
+and is by default for Ethos-U55/Ethos-U65 set to its minimum value, where as for
+Ethos-U85 it is set to its maximum value.
 
 Longer burst lengths will in general yield higher performance. However, burst
 lengths that exceed the maximum supported burst length risk hanging the AXI bus,
@@ -377,7 +438,8 @@ DRAM, SRAM, etc) will also have a big impact on the performance.
 # Startup
 
 The applications in this repo use
-[CMSIS Device](https://github.com/ARM-software/CMSIS_5/tree/develop/Device/) to
+[CMSIS](https://github.com/ARM-software/CMSIS_6/) and
+[Cortex_DFP](https://github.com/ARM-software/Cortex_DFP/tree/main/Device) to
 startup the Cortex-M. The standard procedure is to copy and modify the CMSIS
 templates, but in this repo we have chosen to include the unmodified templates
 directly from CMSIS.
