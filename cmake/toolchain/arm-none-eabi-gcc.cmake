@@ -101,8 +101,5 @@ add_compile_options(
     -Wswitch
     -Wswitch-default
     -Wunused
-
-    -Wno-redundant-decls
-
     -Wno-psabi
 )
