@@ -98,6 +98,53 @@ CMD> cmake -G Ninja -B build targets/corstone-300 --toolchain %CD%\cmake\toolcha
 CMD> cmake --build build
 ```
 
+## Compiler options used for security and warnings
+
+The options discussed below are applicable only to the Arm Ethos-U core platform
+component. Other components may override these flags or append to them. Please
+refer to the compiler options specified in the respective CMake files for
+that component.
+
+### GNU Compiler Collection (GCC)
+
+The following compiler options are enabled for the GCC compiler. Please refer
+to the GCC documentation for more information about each option.
+
+```
+   -Wall
+   -Wextra
+   -Wcast-align
+   -Wdouble-promotion
+   -Wformat
+   -Wmissing-field-initializers
+   -Wnull-dereference
+   -Wredundant-decls
+   -Wshadow
+   -Wswitch
+   -Wswitch-default
+   -Wunused
+   -Wno-psabi
+```
+
+###  Arm(R) Compiler for Embedded (armclang)
+
+The following compiler options are enabled for the armclang compiler. Please refer
+to the armclang documentation for more information about each option.
+
+```
+   -Wall
+   -Wextra
+   -Wcast-align
+   -Wdouble-promotion
+   -Wformat
+   -Wmissing-field-initializers
+   -Wnull-dereference
+   -Wshadow
+   -Wswitch-default
+   -Wunused
+   -Wredundant-decls
+```
+
 ## run_platform.py
 
 The purpose of the `scripts/run_platform.py` script is to deploy a network model
