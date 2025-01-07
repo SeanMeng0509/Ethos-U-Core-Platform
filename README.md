@@ -7,7 +7,7 @@ inference on an Arm Ethos-U compatible platform.
 
 This repository contains target specific files, like linker scripts. Target
 agnostic software components are provided in the
-[core_software](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-software.git)
+[core_software](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-software)
 repository.
 
 # Arm(R) Corstone(TM)-300
@@ -177,7 +177,7 @@ The maximum number of performance counters depends on the hardware. For
 Ethos-U55 and Ethos-U65 the maximum is 4 PMU counters, where as for Ethos-U85
 the maximum number is 8. A full list of the PMU events
 can be found in
-[pmu_ethosu.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/include/pmu_ethosu.h)
+[pmu_ethosu.h](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/include/pmu_ethosu.h?ref_type=heads)
 header file. To enable PMU counters the `--pmu` argument can be used as
 exemplified below:
 
@@ -375,8 +375,8 @@ Moving both model and arena to flash/DRAM comes with quite a hefty performance
 penalty. To mitigate some of this *spilling* can be used.
 
 Spilling means that a small buffer is reserved in SRAM that acts like a cache
-for frequently accessed data. When spilling is enabled
-[Vela](https://git.mlplatform.org/ml/ethos-u/ethos-u-vela.git/about/) will add
+for frequently accessed data. When spilling is enabled, 
+[Vela](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-vela) will add
 extra instructions to the command stream to DMA copy data between the arena and
 the spilling buffer.
 
@@ -398,9 +398,9 @@ AXI interface 0.
 *Ethos-U65:*
 The routing of the arena is controlled by define `NPU_REGIONCFG_1`. This define
 is declared in
-[ethosu_config_u55.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u55.h)
+[ethosu_config_u55.h](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/src/ethosu_config_u55.h?ref_type=heads)
 or
-[ethosu_config_u65.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u65.h)
+[ethosu_config_u65.h](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/src/ethosu_config_u65.h?ref_type=heads)
 depending on which NPU architecture the driver is built for. The default
 configuration is protected by `#ifdef` that can be overridden by the build
 system. Values `0` and `1` map to AXI interface 0 and `2` and `3` map to AXI
@@ -415,18 +415,18 @@ The configuration looks very similar to Ethos-U65, however the `NPU_REGIONCFG_x`
 macros control does not directly map to different AXI interfaces, but maps to
 which `NPU_MEM_ATTR_[0-3]` index to use. The AXI interface configuration is
 configured using the `NPU_MEM_ATTR_[0-3]` macro in
-[ethosu_config_u85.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u85.h)
+[ethosu_config_u85.h](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/src/ethosu_config_u85.h?ref_type=heads)
 Please refer to the NPU documentation for more information about memory attributes.
 
 ## NPU burst length
 
 The NPU issues DMA bursts over the AXI interfaces. The burst length is defined
 by the `AXI_LIMIT<nr>_MAX_BEATS_BYTES` in
-[ethosu_config_u55.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u55.h)
+[ethosu_config_u55.h](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/src/ethosu_config_u55.h?ref_type=heads)
 or
-[ethosu_config_u65.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u65.h)
+[ethosu_config_u65.h](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/src/ethosu_config_u65.h?ref_type=heads)
 or for Ethos-U85 it is configured by `AXI_LIMIT_<SRAM|EXT>_MAX_BEATS` in
-[ethosu_config_u85.h](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_config_u85.h)
+[ethosu_config_u85.h](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/src/ethosu_config_u85.h?ref_type=heads)
 
 and is by default for Ethos-U55/Ethos-U65 set to its minimum value, where as for
 Ethos-U85 it is set to its maximum value.
@@ -452,11 +452,11 @@ multi-threading environment the driver defines a set of weak functions that the
 application is expected to override, providing implementations for mutex and
 semaphore primitives.
 
-The weak function can be found in
-[ethosu_driver.c](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-driver.git/tree/src/ethosu_driver.c?id=35b5d0eebf9709a3439d362a0b53d6270cbc4a94#n173).
+The weak functions can be found in
+[ethosu_driver.c](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-driver/-/blob/main/src/ethosu_driver.c?ref_type=heads#L150).
 An example based on FreeRTOS how to override and implement these functions can
 be found in
-[applications/freertos/main.cpp](https://git.mlplatform.org/ml/ethos-u/ethos-u-core-platform.git/tree/applications/freertos/main.cpp?id=991af2bd8fb6c79dfb317837353857f34a727b17#n108).
+[applications/freertos/main.cpp](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-platform/-/blob/main/applications/freertos/main.cpp?ref_type=heads).
 
 The sequence diagram below illustrates the call stack for a multi NPU system.
 Please note how the `ethosu_mutex_*` and `ethosu_semaphore_*` functions are
@@ -569,12 +569,10 @@ Signed-off-by: Foo Bar foo.bar@example.org
 The contributions will be code reviewed by Arm before they can be accepted into
 the repository.
 
-In order to submit a contribution push your patch to
-`ssh://<GITHUB_USER_ID>@review.mlplatform.org:29418/ml/ethos-u/ethos-u-core-platform`.
-To do this you will need to sign-in to
-[review.mlplatform.org](https://review.mlplatform.org) using a GitHub account
-and add your SSH key under your settings. If there is a problem adding the SSH
-key make sure there is a valid email address in the Email Addresses field.
+In order to submit a contribution, submit a merge request to the
+[core_platform](https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-core-platform)
+repository. To do this you will need to sign-up at [gitlab.arm.com](https://gitlab.arm.com)
+and add your SSH key under your settings.
 
 # Security
 

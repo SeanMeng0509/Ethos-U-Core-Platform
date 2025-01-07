@@ -32,7 +32,7 @@ vela --cascading=True --config Arm/vela.ini --system-config=Ethos_U55_High_End_E
 Where the vela.ini is fetched from the vela git repository:
 
 ```
-wget https://review.mlplatform.org/plugins/gitiles/ml/ethos-u/ethos-u-vela/+/refs/heads/master/ethosu/config_files/Arm/vela.ini
+wget 'https://gitlab.arm.com/artificial-intelligence/ethos-u/ethos-u-vela/-/raw/main/ethosu/config_files/Arm/vela.ini'
 ```
 
 Then the compiled model representation has been converted to a header file using xxd.
