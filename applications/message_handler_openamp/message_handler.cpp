@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2022-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -100,6 +100,28 @@ bool getIndexedNetwork(const uint32_t index, void *&data, size_t &size) {
     }
 
     return false;
+}
+
+uint32_t getIndexedNetworkMask() {
+    uint32_t mask = 0U;
+
+#if defined(MODEL_0)
+    mask |= 1U;
+#endif
+
+#if defined(MODEL_1)
+    mask |= 1U << 1;
+#endif
+
+#if defined(MODEL_2)
+    mask |= 1U << 2;
+#endif
+
+#if defined(MODEL_3)
+    mask |= 1U << 3;
+#endif
+
+    return mask;
 }
 
 } // namespace
@@ -288,6 +310,7 @@ EthosU::ethosu_rpmsg_capabilities_rsp MessageHandler::getCapabilities() const {
     cap.macs_per_cc        = info.cfg.macs_per_cc;
     cap.cmd_stream_version = info.cfg.cmd_stream_version;
     cap.custom_dma         = info.cfg.custom_dma;
+    cap.network_mask       = getIndexedNetworkMask();
 #endif
 
     return cap;
