@@ -21,6 +21,28 @@ downloaded from the Ecosystem page at
 Once installed, make sure to add the path of the FVP executables to your PATH
 environment variable.
 
+# Arm(R) Corstone(TM)-310
+
+The
+[Arm(R) Corstone(TM)-310](https://developer.arm.com/Processors/Corstone-310)
+is a reference design of how to to build a secure System on Chip (SoC). A fixed
+virtual platform (FVP) of the Arm Corstone-310 including the Arm Ethos-U can be
+downloaded from the Ecosystem page at
+[developer.arm.com](https://developer.arm.com/tools-and-software/open-source-software/arm-platforms-software/arm-ecosystem-fvps).
+Once installed, make sure to add the path of the FVP executables to your PATH
+environment variable.
+
+# Arm(R) Corstone(TM)-315
+
+The
+[Arm(R) Corstone(TM)-315](https://developer.arm.com/Processors/Corstone-315)
+is a reference design of how to to build a secure System on Chip (SoC). A fixed
+virtual platform (FVP) of the Arm Corstone-315 including the Arm Ethos-U can be
+downloaded from the Ecosystem page at
+[developer.arm.com](https://developer.arm.com/tools-and-software/open-source-software/arm-platforms-software/arm-ecosystem-fvps).
+Once installed, make sure to add the path of the FVP executables to your PATH
+environment variable.
+
 # Arm(R) Corstone(TM)-320
 
 The
@@ -197,7 +219,8 @@ of pending transactions, read and write latencies, number of cycles of let
 through or blocked addresses, etc. Please refer to the help message for a more
 extensive list of arguments that can be passed to the script.
 
-Note that Corstone-310 does not contain timing adapters on the NPU AXI interfaces.
+Note that Corstone-310 and Corstone-315 does not contain timing adapters on the
+NPU AXI interfaces.
 
 ## Corstone-300 FVP
 
@@ -250,6 +273,25 @@ $ cmake --build build
 ```
 
 Assuming the `FVP_Corstone_SSE-310` executable can be found via the PATH
+variable, the unit tests can be executed with `ctest`.
+
+```
+$ ctest --test-dir build
+```
+
+## Corstone-315 FVP
+
+Applications for the Corstone-315 FVP are built and tested similarly to the
+Corstone-310. The Corstone-315 FVP contains a Cortex-M85 CPU and Ethos-U65 NPU.
+Note that Corstone-315 does not contain timing adapters on the NPU AXI interfaces,
+thus this platform might not be suitable for performance measurements.
+
+```
+$ cmake -B build targets/corstone-315
+$ cmake --build build
+```
+
+Assuming the `FVP_Corstone_SSE-315` executable can be found via the PATH
 variable, the unit tests can be executed with `ctest`.
 
 ```

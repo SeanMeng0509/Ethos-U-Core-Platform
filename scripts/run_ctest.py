@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 #
-# SPDX-FileCopyrightText: Copyright 2021-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-FileCopyrightText: Copyright 2021-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -135,9 +135,12 @@ def run_corstone_310(args):
 
     return run_fvp(cmd)
 
-def run_corstone_320(args):
+def run_corstone_315_320(args):
+    # Defaults to Corstone-320
     if not args.arch or args.arch == 'ethos-u85':
         fvp = 'FVP_Corstone_SSE-320'
+    elif args.arch == 'ethos-u65':
+        fvp = 'FVP_Corstone_SSE-315'
     else:
         raise 'Unsupported NPU arch'
 
@@ -183,7 +186,7 @@ def run_corstone_320(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Run a test with given test command and test binary.')
-    parser.add_argument('-t', '--target', choices=['corstone-300', 'corstone-310', 'corstone-320'], required=True, help='FVP target.')
+    parser.add_argument('-t', '--target', choices=['corstone-300', 'corstone-310', 'corstone-315', 'corstone-320'], required=True, help='FVP target.')
     parser.add_argument('-a', '--arch', choices=['ethos-u55', 'ethos-u65', 'ethos-u85'], help='NPU architecture.')
     parser.add_argument('-m', '--macs', type=int, choices=[32, 64, 128, 256, 512, 1024, 2048], default=128, help='NPU number of MACs.')
     parser.add_argument('-c', '--tarmac', dest='tarmac', action='store_true', help='Collect tarmac traces when running FVP (experimental).')
@@ -195,5 +198,5 @@ if __name__ == '__main__':
         sys.exit(run_corstone_300(args))
     elif args.target == 'corstone-310':
         sys.exit(run_corstone_310(args))
-    elif args.target == 'corstone-320':
-        sys.exit(run_corstone_320(args))
+    elif args.target in ['corstone-315', 'corstone-320']:
+        sys.exit(run_corstone_315_320(args))
