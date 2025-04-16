@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2019-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2019-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -19,19 +19,20 @@
  * Includes
  ****************************************************************************/
 
-#include <tx_api.h>
-#include <tx_thread.h>
-
-#include <inttypes.h>
-#include <stdio.h>
-#include <vector>
-
-#include "inference_process.hpp"
-
 // Model data (Defined & changable by modifiying compile definition in CMakeLists.txt)
 #include "input.h"
 #include "model.h"
 #include "output.h"
+
+#include <tx_api.h>
+#include <tx_thread.h>
+
+#include <ethosu_log.h>
+#include <inference_process.hpp>
+
+#include <inttypes.h>
+#include <stdio.h>
+#include <vector>
 
 using namespace std;
 using namespace InferenceProcess;
@@ -141,7 +142,7 @@ void *ethosu_mutex_create(void) {
     mutex  = new TX_MUTEX;
     status = tx_mutex_create(mutex, nullptr, TX_NO_INHERIT);
     if (status != TX_SUCCESS) {
-        printf("mutex create failed, error - %u\n", status);
+        LOG_ERR("mutex create failed, error - %u", status);
     }
     return (void *)mutex;
 }
@@ -156,7 +157,7 @@ int ethosu_mutex_lock(void *mutex) {
 
     status = tx_mutex_get(reinterpret_cast<TX_MUTEX *>(mutex), TX_WAIT_FOREVER);
     if (status != TX_SUCCESS) {
-        printf("mutex get failed, error - %u\n", status);
+        LOG_ERR("mutex get failed, error - %u", status);
         return -1;
     }
     return 0;
@@ -172,7 +173,7 @@ int ethosu_mutex_unlock(void *mutex) {
 
     status = tx_mutex_put(reinterpret_cast<TX_MUTEX *>(mutex));
     if (status != TX_SUCCESS) {
-        printf("mutex put failed, error - %u\n", status);
+        LOG_ERR("mutex put failed, error - %u", status);
         return -1;
     }
     return 0;
@@ -186,7 +187,7 @@ void *ethosu_semaphore_create(void) {
     status    = tx_semaphore_create(semaphore, nullptr, 0);
 
     if (status != TX_SUCCESS) {
-        printf("Semaphore create failed, error - %u\n", status);
+        LOG_ERR("Semaphore create failed, error - %u", status);
     }
 
     return (void *)semaphore;
@@ -199,7 +200,7 @@ int ethosu_semaphore_take(void *sem, uint64_t timeout) {
 
     if (status != TX_SUCCESS) {
         if (status != TX_NO_INSTANCE) {
-            printf("Semaphore get/take, error - %u\n", status);
+            LOG_ERR("Semaphore get/take, error - %u", status);
         }
         return -1;
     }
@@ -213,7 +214,7 @@ int ethosu_semaphore_give(void *sem) {
     status = tx_semaphore_put(reinterpret_cast<TX_SEMAPHORE *>(sem));
 
     if (status != TX_SUCCESS) {
-        printf("Semaphore put/give, error - %u\n", status);
+        LOG_ERR("Semaphore put/give, error - %u", status);
         return -1;
     }
 
@@ -237,7 +238,7 @@ void inferenceProcessThread(ULONG pvParameters) {
         // Get the job details from the process queue
         tx_status = tx_queue_receive(params.queueHandle, &xJob, TX_WAIT_FOREVER);
         if (tx_status != TX_SUCCESS) {
-            printf("process failed to receive from Queue, error - %u\n", tx_status);
+            LOG_ERR("process failed to receive from Queue, error - %u", tx_status);
             exit(1);
         }
 
@@ -248,14 +249,14 @@ void inferenceProcessThread(ULONG pvParameters) {
         // Send response for the job in the response queue
         tx_status = tx_queue_send(xJob->responseQueue, &xJob, TX_WAIT_FOREVER);
         if (tx_status != TX_SUCCESS) {
-            printf("process inferenceProcessThread failed to send to Queue, error - %u\n", tx_status);
+            LOG_ERR("process inferenceProcessThread failed to send to Queue, error - %u", tx_status);
             exit(1);
         }
     }
 
     tx_status = tx_thread_terminate(nullptr);
     if (tx_status != TX_SUCCESS) {
-        printf("process inferenceProcessThread failed to terminate thread, error - %u\n", tx_status);
+        LOG_ERR("process inferenceProcessThread failed to terminate thread, error - %u", tx_status);
         exit(1);
     }
 }
@@ -273,7 +274,7 @@ void inferenceSenderThread(ULONG pvParameters) {
     /* Allocate memory for this inference sender thread responses queue  */
     status = tx_byte_allocate(&bytePool, reinterpret_cast<VOID **>(&senderQueuePtr), SENDER_QUEUE_SIZE, TX_NO_WAIT);
     if (status != TX_SUCCESS) {
-        printf("Sender thread failed to allocate bytes for Queue, error - %u\n", status);
+        LOG_ERR("Sender thread failed to allocate bytes for Queue, error - %u", status);
         exit(1);
     }
 
@@ -282,7 +283,7 @@ void inferenceSenderThread(ULONG pvParameters) {
         &senderQueue, senderQueueName, sizeof(xInferenceJob *) / sizeof(uint32_t), senderQueuePtr, SENDER_QUEUE_SIZE);
 
     if (status != TX_SUCCESS) {
-        printf("Sender thread failed to create Queue, error - %u\n", status);
+        LOG_ERR("Sender thread failed to create Queue, error - %u", status);
         exit(1);
     }
 
@@ -300,7 +301,7 @@ void inferenceSenderThread(ULONG pvParameters) {
         // queue job
         status = tx_queue_send(inferenceProcessQueueLocal, &job, TX_WAIT_FOREVER);
         if (status != TX_SUCCESS) {
-            printf("Sender thread failed to send to Queue, error - %u\n", status);
+            LOG_ERR("Sender thread failed to send to Queue, error - %u", status);
             exit(1);
         }
     }
@@ -311,7 +312,7 @@ void inferenceSenderThread(ULONG pvParameters) {
 
         status = tx_queue_receive(&senderQueue, &pSendJob, TX_WAIT_FOREVER);
         if (status != TX_SUCCESS) {
-            printf("Sender thread failed to receive from Queue, error - %u\n", status);
+            LOG_ERR("Sender thread failed to receive from Queue, error - %u", status);
             exit(1);
         }
 
@@ -325,7 +326,7 @@ void inferenceSenderThread(ULONG pvParameters) {
     /* delete the response queue */
     status = tx_queue_delete(&senderQueue);
     if (status != TX_SUCCESS) {
-        printf("Sender thread failed to delete Queue, error - %u\n", status);
+        LOG_ERR("Sender thread failed to delete Queue, error - %u", status);
         exit(1);
     }
 
@@ -354,14 +355,14 @@ void tx_application_define(void *first_unused_memory) {
     /* Create a byte memory pool from which to allocate the threads stacks and queues.  */
     status = tx_byte_pool_create(&bytePool, bytePoolName, memoryArea, BYTE_POOL_SIZE);
     if (status != TX_SUCCESS) {
-        printf("Main failed to allocate pool of bytes, error - %u\n", status);
+        LOG_ERR("Main failed to allocate pool of bytes, error - %u", status);
         exit(1);
     }
 
     /* Allocate memory for the inference process queue  */
     status = tx_byte_allocate(&bytePool, reinterpret_cast<VOID **>(&processQueuePtr), PROCESS_QUEUE_SIZE, TX_NO_WAIT);
     if (status != TX_SUCCESS) {
-        printf("Main failed to allocate bytes for process queue, error - %u\n", status);
+        LOG_ERR("Main failed to allocate bytes for process queue, error - %u", status);
         exit(1);
     }
 
@@ -371,7 +372,7 @@ void tx_application_define(void *first_unused_memory) {
                              processQueuePtr,
                              PROCESS_QUEUE_SIZE);
     if (status != TX_SUCCESS) {
-        printf("Main failed to create Queue, error - %u\n", status);
+        LOG_ERR("Main failed to create Queue, error - %u", status);
         exit(1);
     }
 
@@ -382,7 +383,7 @@ void tx_application_define(void *first_unused_memory) {
         status =
             tx_byte_allocate(&bytePool, reinterpret_cast<VOID **>(&senderThreadPtr[n]), sizeof(TX_THREAD), TX_NO_WAIT);
         if (status != TX_SUCCESS) {
-            printf("Main failed to allocate bytes for sender tread, error - %u\n", status);
+            LOG_ERR("Main failed to allocate bytes for sender tread, error - %u", status);
             exit(1);
         }
 
@@ -390,7 +391,7 @@ void tx_application_define(void *first_unused_memory) {
         status = tx_byte_allocate(
             &bytePool, reinterpret_cast<VOID **>(&senderThreadStackPtr[n]), SENDER_THREAD_STACK_SIZE, TX_NO_WAIT);
         if (status != TX_SUCCESS) {
-            printf("Main failed to allocate bytes for sender tread stack, error - %u\n", status);
+            LOG_ERR("Main failed to allocate bytes for sender tread stack, error - %u", status);
             exit(1);
         }
 
@@ -408,7 +409,7 @@ void tx_application_define(void *first_unused_memory) {
                                   TX_NO_TIME_SLICE,
                                   TX_AUTO_START);
         if (status != TX_SUCCESS) {
-            printf("Main failed to create Thread, error - %u\n", status);
+            LOG_ERR("Main failed to create Thread, error - %u", status);
             exit(1);
         }
     }
@@ -420,7 +421,7 @@ void tx_application_define(void *first_unused_memory) {
         status =
             tx_byte_allocate(&bytePool, reinterpret_cast<VOID **>(&processThreadPtr[n]), sizeof(TX_THREAD), TX_NO_WAIT);
         if (status != TX_SUCCESS) {
-            printf("Main failed to allocate bytes for process tread, error - %u\n", status);
+            LOG_ERR("Main failed to allocate bytes for process tread, error - %u", status);
             exit(1);
         }
 
@@ -428,7 +429,7 @@ void tx_application_define(void *first_unused_memory) {
         status = tx_byte_allocate(
             &bytePool, reinterpret_cast<VOID **>(&processThreadStackPtr[n]), PROCESS_THREAD_STACK_SIZE, TX_NO_WAIT);
         if (status != TX_SUCCESS) {
-            printf("Main failed to allocate bytes for process stack, error - %u\n", status);
+            LOG_ERR("Main failed to allocate bytes for process stack, error - %u", status);
             exit(1);
         }
 
@@ -448,11 +449,11 @@ void tx_application_define(void *first_unused_memory) {
                                   TX_NO_TIME_SLICE,
                                   TX_AUTO_START);
         if (status != TX_SUCCESS) {
-            printf("Main failed to create thread, error - %u\n", status);
+            LOG_ERR("Main failed to create thread, error - %u", status);
             exit(1);
         }
     }
 
-    printf("ThreadX application initialisation - Done \n");
+    LOG_INFO("ThreadX application initialisation - Done");
     return;
 }

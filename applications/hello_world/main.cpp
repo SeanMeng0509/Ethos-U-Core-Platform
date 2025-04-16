@@ -1,6 +1,5 @@
 /*
- * Copyright (c) 2020-2021 Arm Limited. All rights reserved.
- *
+ * SPDX-FileCopyrightText: Copyright 2020-2021, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -16,9 +15,10 @@
  * limitations under the License.
  */
 
+#include <ethosu_log.h>
 #include <stdio.h>
 
 int main() {
-    printf("Hello world\n");
+    LOG("Hello world\n");
     return 0;
 }

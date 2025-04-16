@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2019-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2019-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -25,16 +25,17 @@
 #include "semphr.h"
 #include "task.h"
 
-#include <inttypes.h>
-#include <stdio.h>
-#include <vector>
-
-#include "inference_process.hpp"
-
 // Model data (Defined & changable by modifiying compile definition in CMakeLists.txt)
 #include "input.h"
 #include "model.h"
 #include "output.h"
+
+#include <ethosu_log.h>
+#include <inference_process.hpp>
+
+#include <inttypes.h>
+#include <stdio.h>
+#include <vector>
 
 using namespace std;
 using namespace InferenceProcess;
@@ -143,7 +144,7 @@ extern "C" {
 void *ethosu_mutex_create(void) {
     SemaphoreHandle_t sem = xSemaphoreCreateMutex();
     if (sem == NULL) {
-        printf("Error: Failed to create mutex.\n");
+        LOG_ERR("Failed to create mutex.");
     }
     return (void *)sem;
 }
@@ -151,7 +152,7 @@ void *ethosu_mutex_create(void) {
 int ethosu_mutex_lock(void *mutex) {
     SemaphoreHandle_t handle = reinterpret_cast<SemaphoreHandle_t>(mutex);
     if (xSemaphoreTake(handle, portMAX_DELAY) != pdTRUE) {
-        printf("Error: Failed to lock mutex.\n");
+        LOG_ERR("Failed to lock mutex.");
         return -1;
     }
     return 0;
@@ -160,7 +161,7 @@ int ethosu_mutex_lock(void *mutex) {
 int ethosu_mutex_unlock(void *mutex) {
     SemaphoreHandle_t handle = reinterpret_cast<SemaphoreHandle_t>(mutex);
     if (xSemaphoreGive(handle) != pdTRUE) {
-        printf("Error: Failed to unlock mutex.\n");
+        LOG_ERR("Failed to unlock mutex.");
         return -1;
     }
     return 0;
@@ -169,7 +170,7 @@ int ethosu_mutex_unlock(void *mutex) {
 void *ethosu_semaphore_create(void) {
     SemaphoreHandle_t sem = xSemaphoreCreateCounting(255, 0); // max, initial val
     if (sem == NULL) {
-        printf("Error: Failed to create semaphore.\n");
+        LOG_ERR("Error: Failed to create semaphore.");
     }
     return (void *)sem;
 }
@@ -187,12 +188,12 @@ int ethosu_semaphore_give(void *sem) {
 
     if (xPortIsInsideInterrupt()) {
         if (xSemaphoreGiveFromISR(handle, NULL) != pdTRUE) {
-            printf("Error: Failed to give semaphore from ISR.\n");
+            LOG_ERR("Failed to give semaphore from ISR.");
             return -1;
         }
     } else {
         if (xSemaphoreGive(handle) != pdTRUE) {
-            printf("Error: Failed to give semaphore.\n");
+            LOG_ERR("Failed to give semaphore.");
             // do nothing
         }
     }
@@ -214,14 +215,14 @@ void inferenceProcessTask(void *pvParameters) {
         xInferenceJob *xJob;
 
         if (xQueueReceive(params.queueHandle, &xJob, portMAX_DELAY) != pdPASS) {
-            printf("Error: inferenceProcessTask failed in receive from Q.\n");
+            LOG_ERR("inferenceProcessTask failed in receive from Q.");
             exit(1);
         }
 
         bool status  = inferenceProcess.runJob(*xJob);
         xJob->status = status;
         if (xQueueSend(xJob->responseQueue, &xJob, portMAX_DELAY) != pdPASS) {
-            printf("Error: inferenceProcessTask failed in send to Q.\n");
+            LOG_ERR("inferenceProcessTask failed in send to Q.");
             exit(1);
         }
     }
@@ -248,9 +249,9 @@ void inferenceSenderTask(void *pvParameters) {
         job->expectedOutput.push_back(DataPtr(expectedOutputData, sizeof(expectedOutputData)));
         job->responseQueue = senderQueue;
         // Send job
-        printf("inferenceSenderTask: Sending inference job: job=%p, name=%s\n", job, job->name.c_str());
+        LOG_INFO("inferenceSenderTask: Sending inference job: job=%p, name=%s", job, job->name.c_str());
         if (xQueueSend(_inferenceProcessQueue, &job, portMAX_DELAY) != pdPASS) {
-            printf("Error: inferenceSenderTask failed in send to Q.\n");
+            LOG_ERR("inferenceSenderTask failed in send to Q.");
             exit(1);
         }
     }
@@ -259,12 +260,12 @@ void inferenceSenderTask(void *pvParameters) {
     do {
         xInferenceJob *pSendJob;
         if (xQueueReceive(senderQueue, &pSendJob, portMAX_DELAY) != pdPASS) {
-            printf("Error: inferenceSenderTask failed in receive from Q.\n");
+            LOG_ERR("inferenceSenderTask failed in receive from Q.");
             exit(1);
         }
-        printf("inferenceSenderTask: received response for job: %s, status = %d\n",
-               pSendJob->name.c_str(),
-               pSendJob->status);
+        LOG_INFO("inferenceSenderTask: received response for job: %s, status = %d",
+                 pSendJob->name.c_str(),
+                 pSendJob->status);
 
         totalCompletedJobs++;
         ret = (pSendJob->status);
@@ -275,7 +276,7 @@ void inferenceSenderTask(void *pvParameters) {
 
     vQueueDelete(senderQueue);
 
-    printf("FreeRTOS application returning %d.\n", ret);
+    LOG("FreeRTOS application returning %d.\n", ret);
     exit(ret);
 }
 
@@ -291,7 +292,7 @@ int main() {
     for (int n = 0; n < NUM_JOB_TASKS; n++) {
         ret = xTaskCreate(inferenceSenderTask, "inferenceSenderTask", 2 * 1024, inferenceProcessQueue, 2, nullptr);
         if (ret != pdPASS) {
-            printf("Error: Failed to create 'inferenceSenderTask%i'\n", n);
+            LOG_ERR("Failed to create 'inferenceSenderTask%i'", n);
             exit(1);
         }
     }
@@ -301,7 +302,7 @@ int main() {
         taskParams[n] = ProcessTaskParams(inferenceProcessQueue, inferenceProcessTensorArena[n], arenaSize);
         ret           = xTaskCreate(inferenceProcessTask, "inferenceProcessTask", 8 * 1024, &taskParams[n], 3, nullptr);
         if (ret != pdPASS) {
-            printf("Error: Failed to create 'inferenceProcessTask%i'\n", n);
+            LOG_ERR("Failed to create 'inferenceProcessTask%i'", n);
             exit(1);
         }
     }
@@ -309,7 +310,7 @@ int main() {
     // Start Scheduler
     vTaskStartScheduler();
 
-    printf("Error: FreeRTOS application failed to initialise.\n");
+    LOG_ERR("FreeRTOS application failed to initialise.");
     exit(1);
 
     return 0;

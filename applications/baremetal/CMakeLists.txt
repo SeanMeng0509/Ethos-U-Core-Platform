@@ -1,6 +1,5 @@
 #
-# SPDX-FileCopyrightText: Copyright 2021-2022 Arm Limited and/or its affiliates <open-source-office@arm.com>
-#
+# SPDX-FileCopyrightText: Copyright 2021-2022, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -33,6 +32,6 @@ foreach(model ${models})
   get_filename_component(name ${model} NAME)
   ethosu_add_executable_test(baremetal_${name} PRIVATE
     SOURCES main.cpp
-    LIBRARIES inference_process $<$<TARGET_EXISTS:ethosu_monitor>:ethosu_monitor>)
+    LIBRARIES inference_process $<$<TARGET_EXISTS:ethosu_monitor>:ethosu_monitor> ethosu_log)
   target_include_directories(baremetal_${name} PRIVATE ${model})
 endforeach()

@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2022-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -17,10 +17,12 @@
 
 #if defined(ETHOSU)
 
-#include "FreeRTOS.h"
-#include "semphr.h"
-
 #include <ethosu_driver.h>
+#include <ethosu_log.h>
+
+#include <FreeRTOS.h>
+#include <semphr.h>
+
 #include <stdio.h>
 
 extern "C" {
@@ -36,7 +38,7 @@ void ethosu_mutex_destroy(void *mutex) {
 int ethosu_mutex_lock(void *mutex) {
     SemaphoreHandle_t handle = reinterpret_cast<SemaphoreHandle_t>(mutex);
     if (xSemaphoreTake(handle, portMAX_DELAY) != pdTRUE) {
-        printf("Error: Failed to lock mutex.\n");
+        LOG_ERR("Failed to lock mutex");
         return -1;
     }
     return 0;
@@ -45,7 +47,7 @@ int ethosu_mutex_lock(void *mutex) {
 int ethosu_mutex_unlock(void *mutex) {
     SemaphoreHandle_t handle = reinterpret_cast<SemaphoreHandle_t>(mutex);
     if (xSemaphoreGive(handle) != pdTRUE) {
-        printf("Error: Failed to unlock mutex.\n");
+        LOG_ERR("Failed to unlock mutex");
         return -1;
     }
     return 0;
@@ -73,12 +75,12 @@ int ethosu_semaphore_give(void *sem) {
     SemaphoreHandle_t handle = reinterpret_cast<SemaphoreHandle_t>(sem);
     if (xPortIsInsideInterrupt()) {
         if (xSemaphoreGiveFromISR(handle, NULL) != pdTRUE) {
-            printf("Error: Failed to give semaphore from ISR.\n");
+            LOG_ERR("Failed to give semaphore from ISR");
             return -1;
         }
     } else {
         if (xSemaphoreGive(handle) != pdTRUE) {
-            printf("Error: Failed to give semaphore.\n");
+            LOG_ERR("Failed to give semaphore");
             return -1;
         }
     }

@@ -1,6 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2021-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
- *
+ * SPDX-FileCopyrightText: Copyright 2021-2023, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -21,6 +20,7 @@
  ****************************************************************************/
 
 #include "command_stream.hpp"
+#include <ethosu_log.h>
 
 #include <inttypes.h>
 #include <stdio.h>
@@ -76,12 +76,12 @@ void Pmu::clear() {
 }
 
 void Pmu::print() {
-    printf("PMU={cycleCount=%llu, events=[%" PRIu32 ", %" PRIu32 ", %" PRIu32 ", %" PRIu32 "]}\n",
-           ETHOSU_PMU_Get_CCNTR(drv),
-           ETHOSU_PMU_Get_EVCNTR(drv, 0),
-           ETHOSU_PMU_Get_EVCNTR(drv, 1),
-           ETHOSU_PMU_Get_EVCNTR(drv, 2),
-           ETHOSU_PMU_Get_EVCNTR(drv, 3));
+    LOG("PMU={cycleCount=%llu, events=[%" PRIu32 ", %" PRIu32 ", %" PRIu32 ", %" PRIu32 "]}\n",
+        ETHOSU_PMU_Get_CCNTR(drv),
+        ETHOSU_PMU_Get_EVCNTR(drv, 0),
+        ETHOSU_PMU_Get_EVCNTR(drv, 1),
+        ETHOSU_PMU_Get_EVCNTR(drv, 2),
+        ETHOSU_PMU_Get_EVCNTR(drv, 3));
 }
 
 uint64_t Pmu::getCycleCount() const {
@@ -120,7 +120,7 @@ int CommandStream::run(size_t repeat) {
             drv, commandStream.data, commandStream.size, baseAddress, baseAddressSize, ETHOSU_BASEP_INDEXES, nullptr);
 
         if (error != 0) {
-            printf("Inference failed. error=%d\n", error);
+            LOG_ERR("Inference failed. error=%d", error);
             return 1;
         }
     }
@@ -142,7 +142,7 @@ int CommandStream::run_async() {
         drv, commandStream.data, commandStream.size, baseAddress, baseAddressSize, ETHOSU_BASEP_INDEXES, nullptr);
 
     if (error != 0) {
-        printf("Inference invoke async failed. error=%d\n", error);
+        LOG_ERR("Inference invoke async failed. error=%d", error);
         return 1;
     }
 

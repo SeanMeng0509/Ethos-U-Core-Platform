@@ -1,6 +1,5 @@
 /*
- * Copyright (c) 2021 Arm Limited. All rights reserved.
- *
+ * SPDX-FileCopyrightText: Copyright 2021, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -21,6 +20,8 @@
  ****************************************************************************/
 
 #include "command_stream.hpp"
+
+#include <ethosu_log.h>
 
 #include <stdio.h>
 
@@ -60,7 +61,7 @@ int main() {
 
     // Print PMU counters
     cs.getPmu().print();
-    printf("cycleCount=%llu, cycleCountPerJob=%llu\n", cycleCount, cycleCount / repeat);
+    LOG("cycleCount=%llu, cycleCountPerJob=%llu\n", cycleCount, cycleCount / repeat);
 
     return ret;
 }

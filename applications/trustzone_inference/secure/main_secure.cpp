@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2021-2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2021-2022, 2024-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -19,15 +19,16 @@
  * Includes
  ****************************************************************************/
 
-// Ethos-U
-#include "ethosu_driver.h"
-
 // Trustzone defines and MPC driver
 #include "../common/secure_entries.hpp"
 #include "mpc_sie_drv.h"
 #include "trustzone.h"
 
-#include "inference_process.hpp"
+// Ethos-U
+#include <ethosu_driver.h>
+
+#include <ethosu_log.h>
+#include <inference_process.hpp>
 
 // System includes
 #include <arm_cmse.h>
@@ -94,33 +95,33 @@ static int setup_sram0_mpc(const uint32_t baseaddr_s,  /* Secure base address */
 
     enum mpc_sie_error_t ret = MPC_SIE_ERR_NONE;
 
-    printf("Configuring MPC for %s\n", mem_name);
+    LOG_INFO("Configuring MPC for %s", mem_name);
 
     /* Initialise this MPC device */
     ret = mpc_sie_init(&mpc_dev, mpc_range_list, N_MEM_RANGES);
     if (MPC_SIE_ERR_NONE != ret) {
-        printf("Error initialising MPC for %s\n", mem_name);
+        LOG_ERR("Error initialising MPC for %s", mem_name);
         return 1;
     }
 
     /* Configure the non secure region */
     ret = mpc_sie_config_region(&mpc_dev, baseaddr_ns, baseaddr_ns + len_ns - 1, MPC_SIE_SEC_ATTR_NONSECURE);
     if (MPC_SIE_ERR_NONE != ret) {
-        printf("Error configuring non-secure region for %s (%d)\n", mem_name, ret);
+        LOG_ERR("Error configuring non-secure region for %s (%d)", mem_name, ret);
         return 1;
     }
 
     /* Configure the secure region */
     ret = mpc_sie_config_region(&mpc_dev, baseaddr_s, baseaddr_s + len_s - 1, MPC_SIE_SEC_ATTR_SECURE);
     if (MPC_SIE_ERR_NONE != ret) {
-        printf("Error configuring secure region for %s\n", mem_name);
+        LOG_ERR("Error configuring secure region for %s", mem_name);
         return 1;
     }
 
     /* Lock down the configuration */
     ret = mpc_sie_lock_down(&mpc_dev);
     if (MPC_SIE_ERR_NONE != ret) {
-        printf("Error locking down MPC for %s\n", mem_name);
+        LOG_ERR("Error locking down MPC for %s", mem_name);
         return 1;
     }
 
@@ -161,33 +162,33 @@ static int setup_bram_mpc(const uint32_t baseaddr_s,  /* Secure base address */
 
     enum mpc_sie_error_t ret = MPC_SIE_ERR_NONE;
 
-    printf("Configuring MPC for %s\n", mem_name);
+    LOG_INFO("Configuring MPC for %s", mem_name);
 
     /* Initialise this MPC device */
     ret = mpc_sie_init(&mpc_dev, mpc_range_list, N_MEM_RANGES);
     if (MPC_SIE_ERR_NONE != ret) {
-        printf("Error initialising MPC for %s\n", mem_name);
+        LOG_ERR("Error initialising MPC for %s", mem_name);
         return 1;
     }
 
     /* Configure the non secure region */
     ret = mpc_sie_config_region(&mpc_dev, baseaddr_ns, baseaddr_ns + len_ns - 1, MPC_SIE_SEC_ATTR_NONSECURE);
     if (MPC_SIE_ERR_NONE != ret) {
-        printf("Error configuring non-secure region for %s (%d)\n", mem_name, ret);
+        LOG_ERR("Error configuring non-secure region for %s (%d)", mem_name, ret);
         return 1;
     }
 
     /* Configure the secure region */
     ret = mpc_sie_config_region(&mpc_dev, baseaddr_s, baseaddr_s + len_s - 1, MPC_SIE_SEC_ATTR_SECURE);
     if (MPC_SIE_ERR_NONE != ret) {
-        printf("Error configuring secure region for %s (%d)\n", mem_name, ret);
+        LOG_ERR("Error configuring secure region for %s (%d)", mem_name, ret);
         return 1;
     }
 
     /* Lock down the configuration */
     ret = mpc_sie_lock_down(&mpc_dev);
     if (MPC_SIE_ERR_NONE != ret) {
-        printf("Error locking down MPC for %s (%d)\n", mem_name, ret);
+        LOG_ERR("Error locking down MPC for %s (%d)", mem_name, ret);
         return 1;
     }
 
@@ -214,12 +215,12 @@ void setup_xtgu_ns(uint32_t xtgu_base, uint32_t xtcm_start, uint32_t xtcm_size) 
     uint32_t BLKSZ = 1 << (((xtgu->cfg) & 0xf) + 5);
 
     if (xtcm_start % BLKSZ != 0)
-        printf("XTCM: start address %08x not on block size boundary\n", xtcm_start);
+        LOG_WARN("XTCM: start address %08x not on block size boundary", xtcm_start);
 
     if ((xtcm_start + xtcm_size) % BLKSZ != 0)
-        printf("XTCM: limit address %08x not on block size boundary\n", xtcm_start + xtcm_size);
+        LOG_WARN("XTCM: limit address %08x not on block size boundary", xtcm_start + xtcm_size);
 
-    printf("setting up xTGU LUT for mem@%08x(%08x)\n", xtcm_start, xtcm_size);
+    LOG_INFO("setting up xTGU LUT for mem@%08x(%08x)", xtcm_start, xtcm_size);
 
     uint32_t xtcm_end        = xtcm_start + xtcm_size - 1;
     uint32_t xtcm_address    = xtcm_start;
@@ -232,7 +233,7 @@ void setup_xtgu_ns(uint32_t xtgu_base, uint32_t xtcm_start, uint32_t xtcm_size) 
         uint32_t block_bit = 1 << (block_nbr % 32);
 
         if (block_idx >= MAX_BLK_NBR) {
-            printf("lut bit mask too small, aborting!\n");
+            LOG_ERR("lut bit mask too small, aborting!");
             exit(1);
         }
         lut_bit_mask[block_idx] |= block_bit;
@@ -258,11 +259,19 @@ int setup_secure_attributes(void) {
     setup_xtgu_ns(DTCM_DTGU, TZ_NS_DTCM_START, TZ_NS_DTCM_SIZE);
 
     res = setup_bram_mpc(TZ_S_BRAM_START, TZ_S_BRAM_SIZE, TZ_NS_BRAM_START, TZ_NS_BRAM_SIZE);
-    printf("BRAM MPC %s\n", res ? "Failed" : "OK");
+    if (res) {
+        LOG_ERR("BRAM MPC Failed");
+    } else {
+        LOG_INFO("BRAM MPC OK");
+    }
 
     /* The SRAM has an MPC for each SRAM bank. Configure the first one for non-secure accesses here. */
     res = setup_sram0_mpc(TZ_S_SRAM_START, TZ_S_SRAM_SIZE, TZ_NS_SRAM_START, TZ_NS_SRAM_SIZE);
-    printf("SRAM MPC %s\n", res ? "Failed" : "OK");
+    if (res) {
+        LOG_ERR("SRAM MPC Failed");
+    } else {
+        LOG_INFO("SRAM MPC OK");
+    }
 
     /*
      * The IDAU is default not non-secure callable. In order for the code ram and data ram to be
@@ -274,7 +283,7 @@ int setup_secure_attributes(void) {
      */
     uint32_t *NSCCFG = (uint32_t *)(0x50080014);
     *NSCCFG          = 0x1;
-    printf("NSCCFG set NSC for CODE SRAM 0x10000000-0x1fffffff\n");
+    LOG_INFO("NSCCFG set NSC for CODE SRAM 0x10000000-0x1fffffff");
 
     return 0;
 }
@@ -284,12 +293,12 @@ void boot_non_secure() {
     typedef void (*ns_func)(void) __attribute__((cmse_nonsecure_call));
     ns_func NS_ResetHandler;
 
-    printf("Setting NS MSP : 0x%x\n", *(uint32_t *)TZ_NS_START_VECTOR);
+    LOG_INFO("Setting NS MSP : 0x%x", *(uint32_t *)TZ_NS_START_VECTOR);
     /* Setup non-secure stack */
     __TZ_set_MSP_NS(*(uint32_t *)TZ_NS_START_VECTOR);
 
     /* Setup non-secure reset vector */
-    printf("Setting NS VTOR : 0x%x\n", TZ_NS_START_VECTOR);
+    LOG_INFO("Setting NS VTOR : 0x%x", TZ_NS_START_VECTOR);
     SCB_NS->VTOR = TZ_NS_START_VECTOR;
 
     /* Enable features */
@@ -308,7 +317,7 @@ void boot_non_secure() {
 
     /* Call cmse_ function to mark function as transition to non-secure state. */
     NS_ResetHandler = (ns_func)cmse_nsfptr_create(*(ns_func *)(TZ_NS_START_VECTOR + 4U));
-    printf("Setting NS_ResetHandler to: %p\n", NS_ResetHandler);
+    LOG_INFO("Setting NS_ResetHandler to: %p", NS_ResetHandler);
 
     /* Now we've read the NS memory, setup our secure world compartment. */
     setup_secure_attributes();
@@ -316,14 +325,14 @@ void boot_non_secure() {
     /* Enable SAU, we are ready to jump to non-secure. */
     SAU->CTRL = 1;
 
-    printf("Leaving secure world.\n");
+    LOG_INFO("Leaving secure world.");
     /* Leave secure state. */
     NS_ResetHandler();
 }
 
 int main() {
     int ret = -1;
-    printf("Secure main starting up.\n");
+    LOG_INFO("Secure main starting up.");
     SCB->CCR |= SCB_CCR_BFHFNMIGN_Msk;
 
     SCB->SHCSR |= SCB_SHCSR_USGFAULTENA_Msk | SCB_SHCSR_BUSFAULTENA_Msk | SCB_SHCSR_MEMFAULTENA_Msk |
@@ -331,7 +340,7 @@ int main() {
 
     boot_non_secure();
 
-    printf("We're back in secure world!\n");
+    LOG_INFO("We're back in secure world!");
 
     if (nonsecure_result_checker != 0) {
         ret = nonsecure_result_checker();
@@ -360,8 +369,7 @@ int run_inference(void) {
         "secure", InferenceProcess::DataPtr(networkModelData, sizeof(networkModelData)), input, output, expected, 512);
 
     bool failed = inferenceProcess.runJob(job);
-    printf("Status of executing the job: ");
-    printf(failed ? "failed\n" : "success\n");
+    LOG("Status of executing the job: %s", failed ? "failed\n" : "success\n");
 
     return failed;
 }
@@ -372,9 +380,9 @@ extern "C" int __attribute__((cmse_nonsecure_entry)) run_secure_inference(void) 
 
 extern "C" void __attribute__((cmse_nonsecure_entry)) nonsecure_print(const char *p) {
     // Printing from non-secure, create RED ouput
-    printf("\033[31;1m");
-    printf("NS: %s\n", p);
-    printf("\033[0m");
+    LOG("\033[31;1m");
+    LOG("NS: %s\n", p);
+    LOG("\033[0m");
 }
 
 extern "C" void __attribute__((cmse_nonsecure_entry)) set_result_function(funcptr_ns callback_fn) {

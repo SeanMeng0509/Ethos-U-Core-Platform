@@ -1,6 +1,5 @@
 #
-# Copyright (c) 2021-2022 Arm Limited.
-#
+# SPDX-FileCopyrightText: Copyright 2021-2022, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -31,7 +30,7 @@ set(TRUSTZONE_SIDE secure)
 
 ethosu_add_executable(trustzone_secure PRIVATE
     SOURCES main_secure.cpp mpc_sie_drv.c
-    LIBRARIES ethosu_target_init inference_process)
+    LIBRARIES ethosu_target_init inference_process ethosu_log)
 
 target_compile_definitions(trustzone_secure PUBLIC TRUSTZONE_BUILD)
 target_compile_definitions(trustzone_secure PUBLIC TRUSTZONE_SECURE)

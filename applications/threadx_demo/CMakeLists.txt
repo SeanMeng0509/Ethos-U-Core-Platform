@@ -24,7 +24,7 @@ endif()
 
 ethosu_add_executable_test(threadx_demo PRIVATE
     SOURCES main.cpp
-    LIBRARIES inference_process threadx)
+    LIBRARIES inference_process ethosu_log threadx)
 target_include_directories(threadx_demo PRIVATE models/mobilenet_v2)
 
 # Make ThreadX's HardFault_Handler a weak symbol to use the platform target's handler instead

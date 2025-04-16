@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2021-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2021-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -22,10 +22,6 @@
 // Inference process
 #include "inference_process.hpp"
 
-// System includes
-#include <stdio.h>
-#include <vector>
-
 // Model data
 #include "input.h"
 #include "model.h"
@@ -36,6 +32,12 @@
 #include <ethosu_monitor.hpp>
 #include <pmu_ethosu.h>
 #endif
+
+#include <ethosu_log.h>
+
+// System includes
+#include <stdio.h>
+#include <vector>
 
 using namespace std;
 using namespace InferenceProcess;
@@ -125,9 +127,9 @@ int runInference() {
 
     // Run job
     bool failed = inferenceProcess.runJob(job);
-    printf("Status of executed job: ");
-    printf(failed ? "Failed\n" : "Success\n");
-    printf("Performance monitor merge count %zu\n", ethosuMonitor.getMergeCount());
+    LOG("Status of executed job: ");
+    LOG(failed ? "Failed\n" : "Success\n");
+    LOG("Performance monitor merge count %zu\n", ethosuMonitor.getMergeCount());
 
     return failed;
 }

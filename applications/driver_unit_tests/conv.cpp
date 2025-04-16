@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2021-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2021-2023, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -21,6 +21,8 @@
  ****************************************************************************/
 
 #include "command_stream.hpp"
+
+#include <ethosu_log.h>
 
 #include <stdio.h>
 
@@ -288,7 +290,7 @@ int main() {
     // Expected output data
     DataPointer expectedPointer(expected0, sizeof(expected0));
 
-    printf("Running %u iterations using sync API...\n", repeat);
+    LOG("Running %u iterations using sync API...\n", repeat);
 
     // Clear PMU
     cs.getPmu().clear();
@@ -300,19 +302,19 @@ int main() {
 
         // Print PMU counters
         cs.getPmu().print();
-        printf("cycleCount=%llu, cycleCountPerJob=%llu\n", cycleCount, cycleCount / repeat);
+        LOG("cycleCount=%llu, cycleCountPerJob=%llu\n", cycleCount, cycleCount / repeat);
 
         // Compare output with expected data
         if (outputPointer != expectedPointer) {
-            printf("Output mismatch for sync test\n");
+            LOG("Output mismatch for sync test\n");
             res = 1;
         }
     }
     errors = res;
-    printf("\n");
+    LOG("\n");
 
     // Test using the async API
-    printf("Running %u iterations using async API...\n", repeat);
+    LOG("Running %u iterations using async API...\n", repeat);
 
     // Clear PMU
     cs.getPmu().clear();
@@ -337,7 +339,7 @@ int main() {
 
         // Check inference result
         if (res != 0) {
-            printf("Async inference test failed\n");
+            LOG("Async inference test failed\n");
             errors++;
             break;
         }
@@ -349,17 +351,17 @@ int main() {
 
         // Print PMU counters
         cs.getPmu().print();
-        printf("cycleCount=%llu, cycleCountPerJob=%llu\n", cycleCount, cycleCount / repeat);
+        LOG("cycleCount=%llu, cycleCountPerJob=%llu\n", cycleCount, cycleCount / repeat);
 
-        printf("wait_loops=%d\n", wait_loops);
+        LOG("wait_loops=%d\n", wait_loops);
 
         // Compare output with expected data
         if (outputPointer != expectedPointer) {
-            printf("Output mismatch for async test\n");
+            LOG("Output mismatch for async test\n");
             errors++;
         }
     }
-    printf("\n");
+    LOG("\n");
 
     return errors;
 }

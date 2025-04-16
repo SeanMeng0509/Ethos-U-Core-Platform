@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2022-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -174,15 +174,15 @@ void mailboxIrqHandler() {
  *****************************************************************************/
 
 int main() {
-    printf("Ethos-U Message Handler OpenAMP\n");
+    LOG("Ethos-U Message Handler OpenAMP\n");
 
     auto rproc          = std::make_shared<RProc>(mailbox, resourceTable.table, sizeof(resourceTable));
     auto messageHandler = std::make_shared<MessageHandler>(*rproc, "ethos-u-0.0");
 
-    printf("TFLM arena. pa=%" PRIx32 ", da=%" PRIx32 ", len=%" PRIx32 "\n",
-           resourceTable.carveout.pa,
-           resourceTable.carveout.da,
-           resourceTable.carveout.len);
+    LOG("TFLM arena. pa=%" PRIx32 ", da=%" PRIx32 ", len=%" PRIx32 "\n",
+        resourceTable.carveout.pa,
+        resourceTable.carveout.da,
+        resourceTable.carveout.len);
 
     std::array<std::shared_ptr<InferenceRunner>, NUM_PARALLEL_TASKS> inferenceRunner;
 

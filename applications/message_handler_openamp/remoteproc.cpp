@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2022-2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -21,9 +21,9 @@
 
 #include "remoteproc.hpp"
 
-#include <cinttypes>
-
 #include <ethosu_log.h>
+
+#include <cinttypes>
 
 namespace {
 void setupRProcMem(remoteproc &rproc,
@@ -225,9 +225,9 @@ int Rpmsg::handleMessage(void *data, size_t len, uint32_t src) {
 
     auto c = static_cast<char *>(data);
     for (size_t i = 0; i < len; i++) {
-        printf("%c", c[i]);
+        LOG("%c", c[i]);
     }
-    printf("\n");
+    LOG("\n");
 
     return 0;
 }

@@ -1,6 +1,5 @@
 #
-# Copyright (c) 2021 Arm Limited. All rights reserved.
-#
+# SPDX-FileCopyrightText: Copyright 2021, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -28,11 +27,12 @@ set(TRUSTZONE_SIDE nonsecure)
 #############################################################################
 
 add_library(nonsecure_target_startup INTERFACE)
-target_link_libraries(nonsecure_target_startup INTERFACE ethosu_target_link)
-target_link_libraries(nonsecure_target_startup INTERFACE cmsis_startup)
+target_link_libraries(nonsecure_target_startup INTERFACE
+        ethosu_target_link
+        cmsis_startup)
 
 ethosu_add_executable(trustzone_nonsecure PRIVATE
-    TARGET_LIBRARY nonsecure_target_startup
+    TARGET_LIBRARY nonsecure_target_startup ethosu_log
     SOURCES main_nonsecure.cpp)
 
 target_compile_definitions(trustzone_nonsecure PUBLIC TRUSTZONE_BUILD)

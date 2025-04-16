@@ -1,6 +1,5 @@
 #
-# Copyright (c) 2021 Arm Limited. All rights reserved.
-#
+# SPDX-FileCopyrightText: Copyright 2021, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -27,7 +26,7 @@ target_sources(driver_unit INTERFACE
 
 ethosu_add_executable_test(driver_unit_irq PRIVATE
     SOURCES irq.cpp
-    LIBRARIES driver_unit)
+    LIBRARIES driver_unit ethosu_log)
 
 # Exclude driver_unit_conv if NPU configuration is not H128
 if (NOT ETHOSU_TARGET_NPU_CONFIG STREQUAL "ethos-u55-128")
@@ -37,4 +36,4 @@ endif()
 
 ethosu_add_executable_test(driver_unit_conv PRIVATE
     SOURCES conv.cpp
-    LIBRARIES driver_unit)
+    LIBRARIES driver_unit ethosu_log)

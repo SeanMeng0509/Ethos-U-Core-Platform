@@ -1,6 +1,5 @@
 #
-# Copyright (c) 2021-2022 Arm Limited.
-#
+# SPDX-FileCopyrightText: Copyright 2021-2022, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
 # SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the License); you may
@@ -24,7 +23,7 @@ endif()
 
 ethosu_add_executable_test(freertos PRIVATE
     SOURCES main.cpp
-    LIBRARIES inference_process freertos_kernel)
+    LIBRARIES inference_process freertos_kernel ethosu_log)
 target_include_directories(freertos PRIVATE models/mobilenet_v2)
 
 # Use the fast memory to support both 11.12.57 and 11.13.x release
