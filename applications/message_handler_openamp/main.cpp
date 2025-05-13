@@ -145,11 +145,11 @@ __attribute__((section(".resource_table"))) ResourceTable resourceTable = {
 // clang-format on
 }
 
+namespace {
+
 /*****************************************************************************
  * Mailbox
  *****************************************************************************/
-
-namespace {
 
 #ifdef MHU_V2
 Mailbox::MHUv2 mailbox(MHU_TX_BASE_ADDRESS, MHU_RX_BASE_ADDRESS); // txBase, rxBase
@@ -167,24 +167,24 @@ void mailboxIrqHandler() {
 #define MHU_IRQ_PRIORITY 5
 #endif
 
-} // namespace
-
 /*****************************************************************************
- * main
+ * Message Handler setup
  *****************************************************************************/
 
-int main() {
-    LOG("Ethos-U Message Handler OpenAMP\n");
+std::shared_ptr<RProc> rproc;
+std::shared_ptr<MessageHandler> messageHandler;
+std::array<std::shared_ptr<InferenceRunner>, NUM_PARALLEL_TASKS> inferenceRunner;
 
-    auto rproc          = std::make_shared<RProc>(mailbox, resourceTable.table, sizeof(resourceTable));
-    auto messageHandler = std::make_shared<MessageHandler>(*rproc, "ethos-u-0.0");
+void setupTask(void *) {
+    LOG_DEBUG("Running setup task");
+
+    rproc          = std::make_shared<RProc>(mailbox, resourceTable.table, sizeof(resourceTable));
+    messageHandler = std::make_shared<MessageHandler>(*rproc, "ethos-u-0.0");
 
     LOG("TFLM arena. pa=%" PRIx32 ", da=%" PRIx32 ", len=%" PRIx32 "\n",
         resourceTable.carveout.pa,
         resourceTable.carveout.da,
         resourceTable.carveout.len);
-
-    std::array<std::shared_ptr<InferenceRunner>, NUM_PARALLEL_TASKS> inferenceRunner;
 
     for (size_t i = 0; i < NUM_PARALLEL_TASKS; i++) {
         auto tensorArena = reinterpret_cast<uint8_t *>(resourceTable.carveout.da);
@@ -201,6 +201,26 @@ int main() {
     NVIC_SetPriority(static_cast<IRQn_Type>(MHU_IRQ), MHU_IRQ_PRIORITY);
     NVIC_EnableIRQ(static_cast<IRQn_Type>(MHU_IRQ));
 #endif
+
+    // This task is not needed after the setup is done
+    vTaskDelete(NULL);
+}
+
+} // namespace
+
+/*****************************************************************************
+ * main
+ *****************************************************************************/
+
+int main() {
+    LOG("Ethos-U Message Handler OpenAMP\n");
+
+    TaskHandle_t taskHandle;
+    BaseType_t ret = xTaskCreate(setupTask, "setupTask", 1024, nullptr, 4, &taskHandle);
+    if (ret != pdPASS) {
+        LOG_ERR("Failed to create inference task");
+        abort();
+    }
 
     // Start Scheduler
     vTaskStartScheduler();
