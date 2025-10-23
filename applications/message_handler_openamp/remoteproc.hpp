@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2022-2023, 2025 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the License); you may
@@ -64,7 +64,7 @@ struct fw_rsc_map_range {
 METAL_PACKED_BEGIN
 struct fw_rsc_mapping {
     uint32_t type;
-    uint8_t num_ranges;
+    uint32_t num_ranges;
     struct fw_rsc_map_range range[0];
 } METAL_PACKED_END;
 
